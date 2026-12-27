@@ -1,0 +1,84 @@
+name: Build Qadri Studio One APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate Android Launcher Icons from PNG
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - << 'EOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          src_path = "assets/app_icon.png"
+          res_dir = "app/src/main/res"
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192
+          }
+
+          if os.path.exists(src_path):
+              img = Image.open(src_path).convert("RGBA")
+          else:
+              img = Image.new("RGBA", (512, 512), (11, 25, 44, 255))
+              draw = ImageDraw.Draw(img)
+              draw.ellipse((64, 64, 448, 448), outline=(212, 175, 55, 255), width=28)
+
+          drawable_dir = os.path.join(res_dir, "drawable")
+          os.makedirs(drawable_dir, exist_ok=True)
+          img.resize((512, 512), Image.Resampling.LANCZOS).save(
+              os.path.join(drawable_dir, "app_logo.png"), "PNG"
+          )
+
+          for folder, size in sizes.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              resized = img.resize((size, size), Image.Resampling.LANCZOS)
+              resized.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
+
+              mask = Image.new("L", (size, size), 0)
+              mask_draw = ImageDraw.Draw(mask)
+              mask_draw.ellipse((0, 0, size, size), fill=255)
+              round_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              round_img.paste(resized, (0, 0), mask)
+              round_img.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
+
+          print("All Android icons generated successfully!")
+          EOF
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK for Release
+        run: |
+          mkdir -p release-output
+          cp app/build/outputs/apk/debug/app-debug.apk release-output/Qadri-Studio-One-v1.apk
+
+      - name: Upload Qadri Studio One APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Qadri-Studio-One-APK
+          path: release-output/Qadri-Studio-One-v1.apk
+          retention-days: 30
