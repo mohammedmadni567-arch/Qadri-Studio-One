@@ -22,15 +22,24 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Generate Android Launcher Icons from PNG
+      - name: Generate Android Launcher Icons from Any Image in assets
         run: |
           python3 -m pip install --quiet pillow
           python3 - << 'EOF'
-          import os
+          import os, glob
           from PIL import Image, ImageDraw
 
-          src_path = "assets/app_icon.png"
+          candidates = []
+          for ext in ("*.png", "*.PNG", "*.jpg", "*.JPG", "*.jpeg", "*.JPEG", "*.webp"):
+              candidates.extend(glob.glob(os.path.join("assets", ext)))
+
+          src_path = "assets/app_icon.png" if os.path.exists("assets/app_icon.png") else (candidates[0] if candidates else None)
+          print("Using icon source:", src_path)
+
           res_dir = "app/src/main/res"
+          web_assets = "app/src/main/assets"
+          os.makedirs(web_assets, exist_ok=True)
+
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
@@ -39,8 +48,11 @@ jobs:
               "mipmap-xxxhdpi": 192
           }
 
-          if os.path.exists(src_path):
+          if src_path and os.path.exists(src_path):
               img = Image.open(src_path).convert("RGBA")
+              w, h = img.size
+              m = min(w, h)
+              img = img.crop(((w - m)//2, (h - m)//2, (w + m)//2, (h + m)//2))
           else:
               img = Image.new("RGBA", (512, 512), (11, 25, 44, 255))
               draw = ImageDraw.Draw(img)
@@ -48,9 +60,8 @@ jobs:
 
           drawable_dir = os.path.join(res_dir, "drawable")
           os.makedirs(drawable_dir, exist_ok=True)
-          img.resize((512, 512), Image.Resampling.LANCZOS).save(
-              os.path.join(drawable_dir, "app_logo.png"), "PNG"
-          )
+          img.resize((512, 512), Image.Resampling.LANCZOS).save(os.path.join(drawable_dir, "app_logo.png"), "PNG")
+          img.resize((256, 256), Image.Resampling.LANCZOS).save(os.path.join(web_assets, "app_logo.png"), "PNG")
 
           for folder, size in sizes.items():
               out_dir = os.path.join(res_dir, folder)
@@ -65,7 +76,7 @@ jobs:
               round_img.paste(resized, (0, 0), mask)
               round_img.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
 
-          print("All Android icons generated successfully!")
+          print("All Android & App icons generated successfully!")
           EOF
 
       - name: Build Debug APK
@@ -74,11 +85,11 @@ jobs:
       - name: Rename APK for Release
         run: |
           mkdir -p release-output
-          cp app/build/outputs/apk/debug/app-debug.apk release-output/Qadri-Studio-One-v1.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-output/Qadri-Studio-One-v2.apk
 
       - name: Upload Qadri Studio One APK
         uses: actions/upload-artifact@v4
         with:
-          name: Qadri-Studio-One-APK
-          path: release-output/Qadri-Studio-One-v1.apk
+          name: Qadri-Studio-One-v2-APK
+          path: release-output/Qadri-Studio-One-v2.apk
           retention-days: 30
