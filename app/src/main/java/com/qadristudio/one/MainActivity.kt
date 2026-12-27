@@ -24,7 +24,6 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import java.io.File
 import java.io.FileOutputStream
@@ -40,7 +39,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enableFullScreen()
+        setupProSystemBars()
 
         filePickerLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -61,7 +60,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#0B192C"))
+            setBackgroundColor(Color.parseColor("#0B0B0E"))
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
             overScrollMode = View.OVER_SCROLL_NEVER
 
@@ -91,10 +90,6 @@ class MainActivity : AppCompatActivity() {
                     view: WebView?,
                     request: WebResourceRequest?
                 ): Boolean {
-                    val url = request?.url?.toString() ?: return false
-                    if (url.startsWith("http://") || url.startsWith("https://")) {
-                        return false
-                    }
                     return false
                 }
             }
@@ -145,19 +140,14 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) {
-            enableFullScreen()
-        }
-    }
-
-    private fun enableFullScreen() {
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+    private fun setupProSystemBars() {
+        // CapCut / VN style: Clean normal screen, status & nav bar visible in matte dark
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+        window.statusBarColor = Color.parseColor("#0B0B0E")
+        window.navigationBarColor = Color.parseColor("#0B0B0E")
         val controller = WindowInsetsControllerCompat(window, window.decorView)
-        controller.hide(WindowInsetsCompat.Type.systemBars())
-        controller.systemBarsBehavior =
-            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.isAppearanceLightStatusBars = false
+        controller.isAppearanceLightNavigationBars = false
     }
 
     inner class StudioBridge {
