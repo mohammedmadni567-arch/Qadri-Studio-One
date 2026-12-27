@@ -3,15 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Qadri Studio One</title>
+<title>Qadri Studio One Pro</title>
 <style>
   :root {
-    --bg: #0B0B0E;
-    --surface: #141419;
+    --bg: #09090C;
+    --surface: #131318;
     --surface2: #1C1C24;
-    --border: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.09);
     --gold: #E5C158;
-    --gold-dark: #C59B27;
     --text: #F4F4F6;
     --muted: #8E8E9A;
     --danger: #EF4444;
@@ -22,17 +21,14 @@
   .screen { position: fixed; inset: 0; display: none; flex-direction: column; background: var(--bg); }
   .screen.active { display: flex; }
 
-  /* Top Bar - CapCut / VN Style */
+  /* Top Bar */
   .topbar {
-    height: 52px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+    height: 50px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
     background: var(--bg); border-bottom: 1px solid var(--border); flex-shrink: 0;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-logo {
-    width: 30px; height: 30px; border-radius: 8px; object-fit: cover;
-    border: 1px solid rgba(229,193,88,0.45); background: var(--surface2);
-  }
-  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; color: var(--text); }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand-logo { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid rgba(229,193,88,0.5); }
+  .brand-title { font-size: 15px; font-weight: 700; }
   .brand-title span { color: var(--gold); }
 
   .icon-btn {
@@ -40,53 +36,42 @@
     color: var(--text); display: grid; place-items: center; cursor: pointer;
   }
   .icon-btn:active { background: var(--surface2); }
-  .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   .pill-btn {
     background: var(--surface2); color: var(--text); border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
   }
-  .pill-btn:active { opacity: 0.8; }
-  .pill-gold {
-    background: linear-gradient(135deg, #F0D27A, #C99D28); color: #0B0B0E; border: none; font-weight: 700;
-  }
+  .pill-btn:active { opacity: 0.78; }
+  .pill-gold { background: linear-gradient(135deg, #F0D27A, #C99D28); color: #09090C; border: none; font-weight: 700; }
+  .pill-active { background: rgba(229,193,88,0.18); border-color: var(--gold); color: var(--gold); }
 
   /* Home Screen */
   .home-body { flex: 1; overflow-y: auto; padding: 14px; }
-
   .hero-new {
-    width: 100%; height: 96px; border-radius: 16px; cursor: pointer;
+    width: 100%; height: 92px; border-radius: 16px; cursor: pointer;
     background: linear-gradient(135deg, #E8C766 0%, #B88A1E 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    color: #0B0B0E; box-shadow: 0 8px 24px rgba(229, 193, 88, 0.18);
+    color: #09090C; box-shadow: 0 8px 24px rgba(229, 193, 88, 0.16);
   }
-  .hero-new:active { transform: scale(0.985); }
-  .hero-plus {
-    width: 32px; height: 32px; border-radius: 50%; background: #0B0B0E; color: #F0D27A;
-    display: grid; place-items: center;
-  }
+  .hero-plus { width: 32px; height: 32px; border-radius: 50%; background: #09090C; color: #F0D27A; display: grid; place-items: center; }
   .hero-plus svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.6; }
-  .hero-new span { font-size: 14px; font-weight: 800; letter-spacing: 0.2px; }
+  .hero-new span { font-size: 14px; font-weight: 800; }
 
-  .section-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin: 18px 0 10px; font-size: 13px; font-weight: 700; color: var(--text);
-  }
+  .section-head { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 9px; font-size: 13px; font-weight: 700; }
   .section-head small { font-size: 11px; color: var(--muted); font-weight: 500; }
 
-  .ratio-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-  .ratio-strip::-webkit-scrollbar { display: none; }
+  .h-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .h-scroll::-webkit-scrollbar { display: none; }
+
   .ratio-chip {
     flex-shrink: 0; background: var(--surface); border: 1px solid var(--border);
     border-radius: 10px; padding: 9px 14px; cursor: pointer; text-align: center;
   }
-  .ratio-chip:active { border-color: var(--gold); background: var(--surface2); }
   .ratio-chip b { display: block; font-size: 12px; color: var(--text); }
   .ratio-chip span { font-size: 10px; color: var(--muted); }
 
-  .cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-  .cat-tabs::-webkit-scrollbar { display: none; }
   .cat-tab {
     padding: 6px 13px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
     font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; font-weight: 600;
@@ -94,93 +79,129 @@
   .cat-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
   .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; padding-bottom: 24px; }
-  .tpl-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    overflow: hidden; cursor: pointer; position: relative;
-  }
-  .tpl-card:active { transform: scale(0.98); }
-  .tpl-thumb {
-    height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 10px; text-align: center; position: relative;
-  }
-  .tpl-star {
-    position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%;
-    background: rgba(0,0,0,0.6); color: var(--gold); display: grid; place-items: center; font-size: 11px;
-  }
-  .tpl-foot { padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); }
-  .tpl-foot b { font-size: 12px; color: var(--text); font-weight: 600; }
+  .tpl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; position: relative; }
+  .tpl-thumb { height: 108px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; position: relative; }
+  .tpl-star { position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,0.65); color: var(--gold); display: grid; place-items: center; font-size: 11px; }
+  .tpl-foot { padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .tpl-foot b { font-size: 12px; }
   .tpl-foot span { font-size: 10px; color: var(--muted); }
 
   /* Editor Workspace */
   .canvas-stage {
     flex: 1; display: flex; align-items: center; justify-content: center; position: relative;
-    background: #050507; overflow: hidden; padding: 14px;
+    background: #040406; overflow: hidden; padding: 14px;
   }
   #studioCanvas {
-    max-width: 100%; max-height: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.75);
-    border: 1px solid rgba(255,255,255,0.08); background: #0B192C; touch-action: none;
+    max-width: 100%; max-height: 100%; box-shadow: 0 12px 34px rgba(0,0,0,0.85);
+    border: 1px solid rgba(255,255,255,0.1); background: #0B192C; touch-action: none;
   }
 
-  /* CapCut-Style Sleek Inspector */
+  /* Full-Screen Preview Floating Button (Expand Arrows) */
+  .preview-fab {
+    position: absolute; bottom: 12px; right: 12px; width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(19, 19, 24, 0.82); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.18); color: #FFF; display: grid; place-items: center;
+    cursor: pointer; z-index: 20;
+  }
+  .preview-fab:active { transform: scale(0.92); }
+  .preview-fab svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Fullscreen Preview Overlay */
+  .preview-overlay {
+    position: fixed; inset: 0; background: #000; z-index: 200; display: none;
+    flex-direction: column; align-items: center; justify-content: center; padding: 12px;
+  }
+  .preview-overlay.open { display: flex; }
+  .preview-overlay img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 0 40px rgba(0,0,0,0.9); }
+  .preview-close {
+    position: fixed; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(25,25,30,0.85); border: 1px solid rgba(255,255,255,0.22); color: #FFF;
+    display: grid; place-items: center; cursor: pointer; z-index: 210;
+  }
+
+  /* Sub-tabs inside Inspector */
+  .sub-tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 6px;
+    background: var(--surface); border-top: 1px solid var(--border); flex-shrink: 0; scrollbar-width: none;
+  }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .sub-tab {
+    padding: 5px 11px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    color: var(--muted); background: var(--surface2); border: 1px solid transparent; white-space: nowrap; cursor: pointer;
+  }
+  .sub-tab.active { color: var(--gold); border-color: rgba(229,193,88,0.5); background: rgba(229,193,88,0.12); }
+
+  /* Inspector Body */
   .inspector {
-    background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px;
-    max-height: 190px; overflow-y: auto; flex-shrink: 0;
+    background: var(--surface); padding: 8px 14px 10px;
+    height: 165px; overflow-y: auto; flex-shrink: 0;
   }
   .ctrl-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .ctrl-row:last-child { margin-bottom: 2px; }
-  .ctrl-label { font-size: 11px; color: var(--muted); width: 52px; flex-shrink: 0; font-weight: 500; }
+  .ctrl-label { font-size: 11px; color: var(--muted); width: 54px; flex-shrink: 0; font-weight: 500; }
+  .ctrl-val { font-size: 11px; color: var(--gold); width: 32px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
   .ctrl-input {
     flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
     padding: 7px 10px; border-radius: 8px; font-size: 12px; outline: none;
   }
   .ctrl-input:focus { border-color: var(--gold); }
 
-  /* Custom Thin CapCut Slider */
+  /* Smooth Big-Hit-Area Slider */
   input[type="range"] {
-    -webkit-appearance: none; appearance: none; flex: 1; height: 3px;
-    background: #2C2C36; border-radius: 3px; outline: none;
+    -webkit-appearance: none; appearance: none; flex: 1; height: 24px;
+    background: transparent; outline: none; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px; background: #2D2D38; border-radius: 4px;
   }
   input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 15px; height: 15px;
-    border-radius: 50%; background: var(--text); border: 2px solid var(--gold); cursor: pointer;
+    -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -7px;
+    border-radius: 50%; background: #FFF; border: 2.5px solid var(--gold); box-shadow: 0 2px 6px rgba(0,0,0,0.6);
   }
   input[type="color"] {
-    width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 6px;
-    background: transparent; padding: 0; cursor: pointer;
+    width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 7px;
+    background: transparent; padding: 0; cursor: pointer; flex-shrink: 0;
   }
 
-  /* Bottom Bar - CapCut / VN Style */
+  .swatch-row { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; }
+  .swatch-row::-webkit-scrollbar { display: none; }
+  .swatch {
+    width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
+    flex-shrink: 0; cursor: pointer;
+  }
+
+  /* Bottom Bar */
   .bottom-bar {
-    height: 58px; background: var(--bg); border-top: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-around; flex-shrink: 0;
+    height: 56px; background: var(--bg); border-top: 1px solid var(--border);
+    display: flex; align-items: center; overflow-x: auto; justify-content: space-around; flex-shrink: 0;
   }
   .tool-btn {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     color: var(--muted); font-size: 10px; font-weight: 600; background: none; border: none;
-    cursor: pointer; padding: 6px 10px; min-width: 52px;
+    cursor: pointer; padding: 5px 8px; min-width: 54px;
   }
   .tool-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .tool-btn.active { color: var(--gold); }
 
   /* Layer Row */
   .layer-row {
-    display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px;
+    display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 8px;
     background: var(--bg); border: 1px solid transparent; margin-bottom: 6px;
   }
-  .layer-row.selected { border-color: var(--gold); background: rgba(229,193,88,0.08); }
-  .layer-title { flex: 1; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .layer-row.selected { border-color: var(--gold); background: rgba(229,193,88,0.09); }
+  .layer-title { flex: 1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* Modal */
+  /* Modal Sheet */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
-    align-items: flex-end; justify-content: center; z-index: 99;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.76); display: none;
+    align-items: flex-end; justify-content: center; z-index: 150;
   }
   .modal-bg.open { display: flex; }
   .modal-sheet {
     width: 100%; max-width: 440px; background: var(--surface); border-top: 1px solid var(--border);
     border-radius: 18px 18px 0 0; padding: 18px 16px 24px;
   }
-  .modal-sheet h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .modal-sheet h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
   .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
   .modal-actions .pill-btn { flex: 1; justify-content: center; padding: 10px; }
 </style>
@@ -199,24 +220,21 @@
 
   <div class="home-body">
     <div class="hero-new" onclick="openBlankEditor(1280,720)">
-      <div class="hero-plus">
-        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
+      <div class="hero-plus"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
       <span>New Project</span>
     </div>
 
-    <div class="section-head">Canvas Presets <small>Tap to start</small></div>
-    <div class="ratio-strip">
+    <div class="section-head">Canvas Sizes <small>Tap to start</small></div>
+    <div class="h-scroll">
       <div class="ratio-chip" onclick="openBlankEditor(1280,720)"><b>16:9</b><span>YouTube</span></div>
       <div class="ratio-chip" onclick="openBlankEditor(1080,1080)"><b>1:1</b><span>Logo / DP</span></div>
       <div class="ratio-chip" onclick="openBlankEditor(1080,1920)"><b>9:16</b><span>Reels</span></div>
       <div class="ratio-chip" onclick="openBlankEditor(1080,1350)"><b>4:5</b><span>Poster</span></div>
       <div class="ratio-chip" onclick="openBlankEditor(2560,1440)"><b>Banner</b><span>Channel</span></div>
-      <div class="ratio-chip" onclick="openBlankEditor(1920,300)"><b>Footer</b><span>Strip</span></div>
     </div>
 
     <div class="section-head">Templates <small>Hold 1s to Save</small></div>
-    <div class="cat-tabs" id="catTabs"></div>
+    <div class="h-scroll" id="catTabs"></div>
     <div class="tpl-grid" id="templateGrid"></div>
   </div>
 </div>
@@ -224,25 +242,29 @@
 <!-- EDITOR SCREEN -->
 <div id="editorScreen" class="screen">
   <div class="topbar">
-    <div style="display:flex;align-items:center;gap:4px;">
-      <button class="icon-btn" onclick="goHome()" title="Back">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button class="icon-btn" onclick="undo()" title="Undo">
-        <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-      </button>
-      <button class="icon-btn" onclick="redo()" title="Redo">
-        <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
-      </button>
+    <div style="display:flex;align-items:center;gap:3px;">
+      <button class="icon-btn" onclick="goHome()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="icon-btn" onclick="undo()"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+      <button class="icon-btn" onclick="redo()"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
     </div>
-    <div style="font-size:12px;color:var(--muted);font-weight:600;" id="canvasSizeLabel">1280×720</div>
+    <div style="font-size:11.5px;color:var(--muted);font-weight:600;" id="canvasSizeLabel">1280×720</div>
     <button class="pill-btn pill-gold" onclick="openExportModal()">Export</button>
   </div>
 
   <div class="canvas-stage">
     <canvas id="studioCanvas"></canvas>
+    <!-- Full-Screen Real Size Preview Button (Diagonal Expand Arrows) -->
+    <button class="preview-fab" onclick="openFullPreview()" title="Full Screen Preview">
+      <svg viewBox="0 0 24 24">
+        <polyline points="15 3 21 3 21 9"/>
+        <polyline points="9 21 3 21 3 15"/>
+        <line x1="21" y1="3" x2="14" y2="10"/>
+        <line x1="3" y1="21" x2="10" y2="14"/>
+      </svg>
+    </button>
   </div>
 
+  <div class="sub-tabs" id="subTabs"></div>
   <div class="inspector" id="inspectorPanel"></div>
 
   <div class="bottom-bar">
@@ -252,15 +274,15 @@
     </button>
     <button class="tool-btn" id="tab-text" onclick="addTextLayer()">
       <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-      Text
+      +Text
     </button>
-    <button class="tool-btn" id="tab-img" onclick="triggerImageUpload()">
+    <button class="tool-btn" id="tab-img" onclick="triggerImageUpload('layer')">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      Photo
+      +Photo
     </button>
-    <button class="tool-btn" id="tab-fx" onclick="setToolTab('fx')">
+    <button class="tool-btn" id="tab-elements" onclick="setToolTab('elements')">
       <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      Effects
+      FX/Shape
     </button>
     <button class="tool-btn" id="tab-bg" onclick="setToolTab('bg')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>
@@ -273,12 +295,23 @@
   </div>
 </div>
 
+<!-- FULL-SCREEN REAL PREVIEW OVERLAY -->
+<div class="preview-overlay" id="previewOverlay" onclick="closeFullPreview()">
+  <button class="preview-close" onclick="closeFullPreview()">
+    <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.2">
+      <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/>
+      <line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+  </button>
+  <img id="previewImg" alt="Preview" />
+</div>
+
 <input type="file" id="imgFileInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
 
-<!-- EXPORT BOTTOM SHEET -->
+<!-- EXPORT SHEET -->
 <div class="modal-bg" id="exportModal" onclick="if(event.target===this)closeExportModal()">
   <div class="modal-sheet">
-    <h3>Export Design</h3>
+    <h3>Export HD Design</h3>
     <div class="ctrl-row">
       <span class="ctrl-label">Format</span>
       <select id="expFormat" class="ctrl-input">
@@ -307,50 +340,66 @@ const ctx = canvas.getContext('2d');
 
 let state = {
   width: 1280, height: 720, bgType: 'gradient', bgColor1: '#071526', bgColor2: '#133154',
-  vignette: 0.45, layers: [], selectedId: null
+  bgImgSrc: null, vignette: 0.4, layers: [], selectedId: null
 };
-let historyStack = [], redoStack = [], currentToolTab = 'edit', copiedStyle = null;
+let bgImgObj = null;
+let historyStack = [], redoStack = [];
+let currentToolTab = 'edit';
+let currentEditSub = 'basic';
+let uploadTarget = 'layer';
+let copiedStyle = null;
 let savedIds = JSON.parse(localStorage.getItem('qso_saved_tpls') || '[]');
 let activeCategory = 'All';
+
+const GLOW_PRESETS = [
+  { name: 'Gold', color: '#E5C158' },
+  { name: 'White Noor', color: '#FFFFFF' },
+  { name: 'Cyan Neon', color: '#00F0FF' },
+  { name: 'Pink Neon', color: '#FF2E93' },
+  { name: 'Emerald', color: '#10B981' },
+  { name: 'Fire Red', color: '#FF3B30' },
+  { name: 'Purple', color: '#A855F7' }
+];
+
+const BG_PRESETS = [
+  ['#071526', '#133154'], ['#09090C', '#1F1F2B'], ['#062018', '#0F4C3A'],
+  ['#2A0845', '#6441A5'], ['#3A0D12', '#8B1E24'], ['#1B1404', '#4A360A']
+];
 
 const TEMPLATES = [
   {
     id: 'naat-gold', name: 'Royal Naat Thumb', cat: 'Thumbnails', w: 1280, h: 720,
     bg1: '#061322', bg2: '#153459', previewBg: 'linear-gradient(135deg,#061322,#153459)',
     layers: [
-      { id: 1, type: 'glow', name: 'Golden Aura', x: 640, y: 360, size: 420, color: '#D4AF37', opacity: 0.42, visible: true, locked: false },
-      { id: 2, type: 'text', name: 'Main Title', text: 'MUSTAFA JAAN-E-REHMAT', x: 640, y: 300, size: 78, color: '#F3D97A', gold3d: true, stroke: '#000000', strokeW: 6, glow: 22, glowColor: '#D4AF37', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 3, type: 'text', name: 'Subtitle', text: 'NEW NAAT SHARIF 2026 • OFFICIAL VIDEO', x: 640, y: 410, size: 32, color: '#FFFFFF', gold3d: false, stroke: '#000000', strokeW: 3, glow: 10, glowColor: '#38BDF8', font: 'system-ui', rotation: 0, opacity: 0.95, visible: true, locked: false },
-      { id: 4, type: 'text', name: 'Channel', text: 'QADRI STUDIO ONE', x: 640, y: 640, size: 26, color: '#D4AF37', gold3d: false, stroke: '#000000', strokeW: 2, glow: 8, glowColor: '#D4AF37', font: 'system-ui', rotation: 0, opacity: 0.9, visible: true, locked: false }
+      { id: 1, type: 'glow', name: 'Golden Aura', x: 640, y: 360, size: 420, color: '#D4AF37', opacity: 0.42, rotation: 0, visible: true, locked: false },
+      { id: 2, type: 'text', name: 'Main Title', text: 'MUSTAFA JAAN-E-REHMAT', x: 640, y: 300, size: 78, color: '#F3D97A', metallic: true, depth3d: 5, stroke: '#000000', strokeW: 6, glow: 22, glowColor: '#D4AF37', shadowBlur: 12, shadowY: 8, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
+      { id: 3, type: 'text', name: 'Subtitle', text: 'NEW NAAT SHARIF 2026 • OFFICIAL VIDEO', x: 640, y: 410, size: 32, color: '#FFFFFF', metallic: false, depth3d: 0, stroke: '#000000', strokeW: 3, glow: 12, glowColor: '#00F0FF', shadowBlur: 6, shadowY: 4, letterSpacing: 2, font: 'sans-serif', rotation: 0, opacity: 0.95, visible: true, locked: false }
     ]
   },
   {
     id: 'logo-royal', name: 'Qadri Royal Logo', cat: 'Logos', w: 1080, h: 1080,
     bg1: '#081424', bg2: '#0F2542', previewBg: 'radial-gradient(circle,#153459,#060F1D)',
     layers: [
-      { id: 1, type: 'glow', name: 'Center Glow', x: 540, y: 500, size: 380, color: '#D4AF37', opacity: 0.35, visible: true, locked: false },
-      { id: 2, type: 'ring', name: 'Gold Ring', x: 540, y: 500, size: 310, color: '#D4AF37', strokeW: 18, opacity: 1, visible: true, locked: false },
-      { id: 3, type: 'text', name: 'Monogram', text: 'Q1', x: 540, y: 515, size: 250, color: '#F3D97A', gold3d: true, stroke: '#07111F', strokeW: 8, glow: 25, glowColor: '#D4AF37', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 4, type: 'text', name: 'Brand Name', text: 'QADRI STUDIO ONE', x: 540, y: 900, size: 54, color: '#F3D97A', gold3d: true, stroke: '#000000', strokeW: 4, glow: 12, glowColor: '#D4AF37', font: 'system-ui', rotation: 0, opacity: 1, visible: true, locked: false }
+      { id: 1, type: 'glow', name: 'Center Glow', x: 540, y: 500, size: 380, color: '#D4AF37', opacity: 0.35, rotation: 0, visible: true, locked: false },
+      { id: 2, type: 'shape', shape: 'ring', name: 'Gold Ring', x: 540, y: 500, w: 620, h: 620, color: '#D4AF37', strokeW: 18, glow: 18, glowColor: '#D4AF37', rotation: 0, opacity: 1, visible: true, locked: false },
+      { id: 3, type: 'text', name: 'Monogram', text: 'Q1', x: 540, y: 515, size: 250, color: '#F3D97A', metallic: true, depth3d: 8, stroke: '#07111F', strokeW: 8, glow: 24, glowColor: '#D4AF37', shadowBlur: 14, shadowY: 10, letterSpacing: 0, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
+      { id: 4, type: 'text', name: 'Brand Name', text: 'QADRI STUDIO ONE', x: 540, y: 900, size: 54, color: '#F3D97A', metallic: true, depth3d: 3, stroke: '#000000', strokeW: 4, glow: 12, glowColor: '#D4AF37', shadowBlur: 8, shadowY: 4, letterSpacing: 3, font: 'sans-serif', rotation: 0, opacity: 1, visible: true, locked: false }
     ]
   },
   {
     id: 'reels-status', name: 'Islamic Reels Cover', cat: 'Reels', w: 1080, h: 1920,
     bg1: '#050F1C', bg2: '#0E2A47', previewBg: 'linear-gradient(180deg,#050F1C,#0E2A47)',
     layers: [
-      { id: 1, type: 'glow', name: 'Top Noor', x: 540, y: 520, size: 460, color: '#FFFFFF', opacity: 0.3, visible: true, locked: false },
-      { id: 2, type: 'text', name: 'Heading', text: 'YA RASOOL ALLAH', x: 540, y: 860, size: 84, color: '#F3D97A', gold3d: true, stroke: '#000000', strokeW: 6, glow: 28, glowColor: '#D4AF37', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 3, type: 'text', name: 'Line 2', text: 'Madina Sharif Status • Full HD', x: 540, y: 980, size: 42, color: '#E2E8F0', gold3d: false, stroke: '#000000', strokeW: 3, glow: 12, glowColor: '#FFFFFF', font: 'system-ui', rotation: 0, opacity: 0.95, visible: true, locked: false }
+      { id: 1, type: 'glow', name: 'Top Noor', x: 540, y: 520, size: 460, color: '#FFFFFF', opacity: 0.3, rotation: 0, visible: true, locked: false },
+      { id: 2, type: 'text', name: 'Heading', text: 'YA RASOOL ALLAH', x: 540, y: 860, size: 84, color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000000', strokeW: 6, glow: 28, glowColor: '#D4AF37', shadowBlur: 12, shadowY: 8, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
     ]
   },
   {
     id: 'jalsa-poster', name: 'Jalsa / Urs Poster', cat: 'Posters', w: 1080, h: 1350,
     bg1: '#071F17', bg2: '#0E3B2C', previewBg: 'linear-gradient(135deg,#071F17,#0E3B2C)',
     layers: [
-      { id: 1, type: 'glow', name: 'Emerald Glow', x: 540, y: 420, size: 420, color: '#D4AF37', opacity: 0.35, visible: true, locked: false },
-      { id: 2, type: 'text', name: 'Top', text: 'AZEEM-USH-SHAN', x: 540, y: 240, size: 46, color: '#E2E8F0', gold3d: false, stroke: '#000', strokeW: 3, glow: 8, glowColor: '#D4AF37', font: 'system-ui', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 3, type: 'text', name: 'Event', text: 'JALSA-E-EID MILAD', x: 540, y: 380, size: 86, color: '#F3D97A', gold3d: true, stroke: '#000', strokeW: 6, glow: 22, glowColor: '#D4AF37', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 4, type: 'text', name: 'Details', text: 'Date: 12 Rabi-ul-Awwal | Time: After Isha', x: 540, y: 1120, size: 38, color: '#FFFFFF', gold3d: false, stroke: '#000', strokeW: 3, glow: 8, glowColor: '#000', font: 'system-ui', rotation: 0, opacity: 1, visible: true, locked: false }
+      { id: 1, type: 'glow', name: 'Emerald Glow', x: 540, y: 420, size: 420, color: '#D4AF37', opacity: 0.35, rotation: 0, visible: true, locked: false },
+      { id: 2, type: 'text', name: 'Event', text: 'JALSA-E-EID MILAD', x: 540, y: 380, size: 86, color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000', strokeW: 6, glow: 22, glowColor: '#D4AF37', shadowBlur: 10, shadowY: 6, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
     ]
   }
 ];
@@ -359,34 +408,34 @@ function toast(msg) {
   if (window.AndroidStudio && window.AndroidStudio.showToast) window.AndroidStudio.showToast(msg);
 }
 
+/* Color Darkener for True Any-Color 3D Extrusion */
+function darkenHex(hex, factor = 0.45) {
+  let c = (hex || '#FFFFFF').replace('#', '');
+  if (c.length === 3) c = c.split('').map(x => x + x).join('');
+  const r = Math.max(0, Math.floor(parseInt(c.substr(0, 2), 16) * factor));
+  const g = Math.max(0, Math.floor(parseInt(c.substr(2, 2), 16) * factor));
+  const b = Math.max(0, Math.floor(parseInt(c.substr(4, 2), 16) * factor));
+  return `rgb(${r},${g},${b})`;
+}
+
+/* HOME */
 function renderHome() {
   const cats = ['All', 'Saved', 'Thumbnails', 'Logos', 'Reels', 'Posters'];
   document.getElementById('catTabs').innerHTML = cats.map(c =>
     `<div class="cat-tab ${activeCategory===c?'active':''}" onclick="setCategory('${c}')">${c}</div>`
   ).join('');
-
-  const list = TEMPLATES.filter(t => {
-    if (activeCategory === 'All') return true;
-    if (activeCategory === 'Saved') return savedIds.includes(t.id);
-    return t.cat === activeCategory;
-  });
-
+  const list = TEMPLATES.filter(t => activeCategory === 'All' ? true : activeCategory === 'Saved' ? savedIds.includes(t.id) : t.cat === activeCategory);
   document.getElementById('templateGrid').innerHTML = list.length ? list.map(t => `
-    <div class="tpl-card"
-      onclick="loadTemplate('${t.id}')"
-      onpointerdown="startLongPress('${t.id}')"
-      onpointerup="cancelLongPress()"
-      onpointerleave="cancelLongPress()">
+    <div class="tpl-card" onclick="loadTemplate('${t.id}')" onpointerdown="startLongPress('${t.id}')" onpointerup="cancelLongPress()" onpointerleave="cancelLongPress()">
       <div class="tpl-thumb" style="background:${t.previewBg}">
         ${savedIds.includes(t.id) ? '<div class="tpl-star">★</div>' : ''}
         <div style="font-weight:800;font-size:13px;color:#F3D97A;text-shadow:0 2px 8px #000;">${t.name}</div>
         <div style="font-size:10px;color:#CBD5E1;margin-top:4px;">${t.w}×${t.h}</div>
       </div>
-      <div class="tpl-foot"><b>${t.cat}</b><span>Use</span></div>
+      <div class="tpl-foot"><b>${t.cat}</b><span>Edit</span></div>
     </div>
-  `).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;font-size:12px;">No saved templates yet. Hold any template for 1s to save.</div>';
+  `).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;font-size:12px;">No saved templates yet.</div>';
 }
-
 let lpTimer = null;
 function startLongPress(id) {
   cancelLongPress();
@@ -401,10 +450,11 @@ function cancelLongPress() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = nul
 function setCategory(c) { activeCategory = c; renderHome(); }
 
 function openBlankEditor(w, h) {
+  bgImgObj = null;
   state = {
-    width: w, height: h, bgType: 'gradient', bgColor1: '#071526', bgColor2: '#133154', vignette: 0.4,
+    width: w, height: h, bgType: 'gradient', bgColor1: '#071526', bgColor2: '#133154', bgImgSrc: null, vignette: 0.4,
     layers: [
-      { id: Date.now(), type: 'text', name: 'Title', text: 'QADRI STUDIO ONE', x: w/2, y: h/2, size: Math.round(w*0.065), color: '#F3D97A', gold3d: true, stroke: '#000000', strokeW: 5, glow: 18, glowColor: '#D4AF37', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
+      { id: Date.now(), type: 'text', name: 'Title', text: 'QADRI STUDIO ONE', x: w/2, y: h/2, size: Math.round(w*0.07), color: '#F3D97A', metallic: true, depth3d: 5, stroke: '#000000', strokeW: 5, glow: 18, glowColor: '#D4AF37', shadowBlur: 10, shadowY: 6, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
     ],
     selectedId: null
   };
@@ -413,10 +463,10 @@ function openBlankEditor(w, h) {
 }
 
 function loadTemplate(id) {
-  const t = TEMPLATES.find(x => x.id === id);
-  if (!t) return;
+  const t = TEMPLATES.find(x => x.id === id); if (!t) return;
+  bgImgObj = null;
   state = {
-    width: t.w, height: t.h, bgType: 'gradient', bgColor1: t.bg1, bgColor2: t.bg2, vignette: 0.45,
+    width: t.w, height: t.h, bgType: 'gradient', bgColor1: t.bg1, bgColor2: t.bg2, bgImgSrc: null, vignette: 0.45,
     layers: JSON.parse(JSON.stringify(t.layers)),
     selectedId: t.layers[t.layers.length - 1]?.id || null
   };
@@ -433,59 +483,63 @@ function launchEditor() {
   setToolTab('edit');
   renderCanvas();
 }
-
 function goHome() {
   document.getElementById('editorScreen').classList.remove('active');
   document.getElementById('homeScreen').classList.add('active');
   renderHome();
 }
 
+/* HISTORY */
 function saveHistory() {
   const snap = JSON.stringify({ ...state, layers: state.layers.map(l => ({ ...l, _imgObj: undefined })) });
-  historyStack.push(snap);
-  if (historyStack.length > 25) historyStack.shift();
-  redoStack = [];
+  historyStack.push(snap); if (historyStack.length > 25) historyStack.shift(); redoStack = [];
 }
-function undo() {
-  if (historyStack.length <= 1) return;
-  redoStack.push(historyStack.pop());
-  restoreSnap(historyStack[historyStack.length - 1]);
-}
-function redo() {
-  if (!redoStack.length) return;
-  const snap = redoStack.pop();
-  historyStack.push(snap);
-  restoreSnap(snap);
-}
+function undo() { if (historyStack.length <= 1) return; redoStack.push(historyStack.pop()); restoreSnap(historyStack[historyStack.length - 1]); }
+function redo() { if (!redoStack.length) return; const s = redoStack.pop(); historyStack.push(s); restoreSnap(s); }
 function restoreSnap(snap) {
   state = JSON.parse(snap);
   state.layers.forEach(l => {
-    if (l.type === 'image' && l.src) {
-      const img = new Image();
-      img.onload = () => { l._imgObj = img; renderCanvas(); };
-      img.src = l.src;
-    }
+    if (l.type === 'image' && l.src) { const img = new Image(); img.onload = () => { l._imgObj = img; renderCanvas(); }; img.src = l.src; }
   });
   renderCanvas(); renderInspector();
 }
 
-function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false) {
+/* MEASURE LAYER BOUNDING BOX */
+function getLayerBox(l) {
+  if (l.type === 'text') {
+    ctx.save();
+    ctx.font = `900 ${l.size || 64}px ${l.font || 'Georgia'}, serif`;
+    const m = ctx.measureText(l.text || ' ');
+    ctx.restore();
+    const w = Math.max(80, m.width + (l.text?.length || 1) * (l.letterSpacing || 0) + 34);
+    const h = Math.max(50, (l.size || 64) * 1.35);
+    return { w, h };
+  }
+  if (l.type === 'image' || l.type === 'shape') return { w: l.w || 300, h: l.h || 300 };
+  if (l.type === 'glow') return { w: (l.size || 300) * 1.4, h: (l.size || 300) * 1.4 };
+  return { w: 200, h: 200 };
+}
+
+/* RENDER CANVAS */
+function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHandles = false) {
   const w = state.width * scale, h = state.height * scale;
   targetCtx.save();
   targetCtx.clearRect(0, 0, w, h);
 
   if (!transparentBg) {
-    if (state.bgType === 'gradient') {
+    if (state.bgType === 'image' && bgImgObj) {
+      const r = Math.max(w / bgImgObj.width, h / bgImgObj.height);
+      const nw = bgImgObj.width * r, nh = bgImgObj.height * r;
+      targetCtx.drawImage(bgImgObj, (w - nw) / 2, (h - nh) / 2, nw, nh);
+    } else if (state.bgType === 'gradient') {
       const g = targetCtx.createLinearGradient(0, 0, w, h);
       g.addColorStop(0, state.bgColor1); g.addColorStop(1, state.bgColor2);
-      targetCtx.fillStyle = g;
+      targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, w, h);
     } else {
-      targetCtx.fillStyle = state.bgColor1;
+      targetCtx.fillStyle = state.bgColor1; targetCtx.fillRect(0, 0, w, h);
     }
-    targetCtx.fillRect(0, 0, w, h);
-
     if (state.vignette > 0) {
-      const vg = targetCtx.createRadialGradient(w/2, h/2, w*0.2, w/2, h/2, Math.max(w, h)*0.75);
+      const vg = targetCtx.createRadialGradient(w/2, h/2, w*0.18, w/2, h/2, Math.max(w, h)*0.75);
       vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${state.vignette})`);
       targetCtx.fillStyle = vg; targetCtx.fillRect(0, 0, w, h);
     }
@@ -503,10 +557,20 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false) {
       const g = targetCtx.createRadialGradient(0, 0, 0, 0, 0, r);
       g.addColorStop(0, l.color || '#D4AF37'); g.addColorStop(1, 'rgba(0,0,0,0)');
       targetCtx.fillStyle = g; targetCtx.beginPath(); targetCtx.arc(0, 0, r, 0, Math.PI * 2); targetCtx.fill();
-    } else if (l.type === 'ring') {
-      targetCtx.strokeStyle = l.color || '#D4AF37'; targetCtx.lineWidth = (l.strokeW || 14) * scale;
-      targetCtx.shadowColor = l.color || '#D4AF37'; targetCtx.shadowBlur = 20 * scale;
-      targetCtx.beginPath(); targetCtx.arc(0, 0, (l.size || 250) * scale, 0, Math.PI * 2); targetCtx.stroke();
+    } else if (l.type === 'shape') {
+      const sw = (l.w || 300) * scale, sh = (l.h || 300) * scale;
+      if (l.glow > 0) { targetCtx.shadowColor = l.glowColor || l.color; targetCtx.shadowBlur = l.glow * scale; }
+      if (l.shape === 'ring') {
+        targetCtx.strokeStyle = l.color || '#D4AF37'; targetCtx.lineWidth = (l.strokeW || 14) * scale;
+        targetCtx.beginPath(); targetCtx.arc(0, 0, Math.min(sw, sh)/2, 0, Math.PI * 2); targetCtx.stroke();
+      } else if (l.shape === 'box') {
+        targetCtx.fillStyle = l.color || '#D4AF37';
+        const rad = 24 * scale;
+        targetCtx.beginPath(); targetCtx.roundRect(-sw/2, -sh/2, sw, sh, rad); targetCtx.fill();
+      } else if (l.shape === 'line') {
+        targetCtx.fillStyle = l.color || '#D4AF37';
+        targetCtx.fillRect(-sw/2, -sh/2, sw, sh);
+      }
     } else if (l.type === 'image' && l._imgObj) {
       const iw = (l.w || 400) * scale, ih = (l.h || 400) * scale;
       if (l.glow > 0) { targetCtx.shadowColor = l.glowColor || '#D4AF37'; targetCtx.shadowBlur = l.glow * scale; }
@@ -515,18 +579,46 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false) {
       const fSize = (l.size || 64) * scale;
       targetCtx.font = `900 ${fSize}px ${l.font || 'Georgia'}, serif`;
       targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'middle';
-      if (l.gold3d) {
-        targetCtx.fillStyle = '#5C4308';
-        for (let d = 1; d <= 5; d++) targetCtx.fillText(l.text, d * scale, d * 1.4 * scale);
+      if ('letterSpacing' in targetCtx) targetCtx.letterSpacing = `${(l.letterSpacing || 0) * scale}px`;
+
+      // True Any-Color 3D Extrusion (Stays in user's chosen color!)
+      const depth = l.depth3d || 0;
+      if (depth > 0) {
+        targetCtx.fillStyle = l.metallic ? '#5C4308' : darkenHex(l.color || '#FFFFFF', 0.42);
+        for (let d = depth; d >= 1; d--) {
+          targetCtx.fillText(l.text, d * 1.1 * scale, d * 1.5 * scale);
+        }
       }
-      if (l.glow > 0) { targetCtx.shadowColor = l.glowColor || '#D4AF37'; targetCtx.shadowBlur = l.glow * scale; }
-      if (l.strokeW > 0) {
-        targetCtx.lineWidth = l.strokeW * scale; targetCtx.strokeStyle = l.stroke || '#000000';
-        targetCtx.lineJoin = 'round'; targetCtx.strokeText(l.text, 0, 0);
+
+      // Drop Shadow
+      if ((l.shadowBlur || 0) > 0) {
+        targetCtx.save();
+        targetCtx.shadowColor = 'rgba(0,0,0,0.75)';
+        targetCtx.shadowBlur = (l.shadowBlur || 0) * scale;
+        targetCtx.shadowOffsetY = (l.shadowY || 0) * scale;
+        targetCtx.fillStyle = 'rgba(0,0,0,0.01)';
+        targetCtx.fillText(l.text, 0, 0);
+        targetCtx.restore();
       }
-      if (l.gold3d) {
+
+      // Multi-Color Outer Glow
+      if ((l.glow || 0) > 0) {
+        targetCtx.shadowColor = l.glowColor || l.color || '#D4AF37';
+        targetCtx.shadowBlur = l.glow * scale;
+      }
+
+      // Stroke
+      if ((l.strokeW || 0) > 0) {
+        targetCtx.lineWidth = l.strokeW * scale;
+        targetCtx.strokeStyle = l.stroke || '#000000';
+        targetCtx.lineJoin = 'round';
+        targetCtx.strokeText(l.text, 0, 0);
+      }
+
+      // Fill: Metallic Gold OR User's Exact Color
+      if (l.metallic) {
         const tg = targetCtx.createLinearGradient(0, -fSize/2, 0, fSize/2);
-        tg.addColorStop(0, '#FFF4C2'); tg.addColorStop(0.45, '#E5C158');
+        tg.addColorStop(0, '#FFF5C4'); tg.addColorStop(0.45, '#E5C158');
         tg.addColorStop(0.75, '#B8860B'); tg.addColorStop(1, '#F3D97A');
         targetCtx.fillStyle = tg;
       } else {
@@ -537,13 +629,45 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false) {
     targetCtx.restore();
   });
 
-  if (targetCtx === ctx && state.selectedId) {
+  // CapCut-Style Interactive Bounding Box with Resize & Rotate Handles
+  if (targetCtx === ctx && !hideHandles && state.selectedId) {
     const sel = getSelected();
     if (sel && sel.visible) {
+      const box = getLayerBox(sel);
+      const hw = box.w / 2, hh = box.h / 2;
+      const hs = Math.max(18, state.width * 0.02);
       targetCtx.save();
-      targetCtx.strokeStyle = 'rgba(229,193,88,0.85)';
-      targetCtx.setLineDash([6, 5]); targetCtx.lineWidth = 2;
-      targetCtx.beginPath(); targetCtx.arc(sel.x, sel.y, 14, 0, Math.PI * 2); targetCtx.stroke();
+      targetCtx.translate(sel.x, sel.y);
+      targetCtx.rotate((sel.rotation || 0) * Math.PI / 180);
+
+      // Dashed Border
+      targetCtx.strokeStyle = '#E5C158';
+      targetCtx.lineWidth = Math.max(2, state.width * 0.0025);
+      targetCtx.setLineDash([10, 6]);
+      targetCtx.strokeRect(-hw, -hh, box.w, box.h);
+      targetCtx.setLineDash([]);
+
+      // Bottom-Right Resize Handle (Gold Circle)
+      targetCtx.fillStyle = '#E5C158';
+      targetCtx.beginPath(); targetCtx.arc(hw, hh, hs, 0, Math.PI * 2); targetCtx.fill();
+      targetCtx.strokeStyle = '#09090C'; targetCtx.lineWidth = 3;
+      targetCtx.beginPath(); targetCtx.moveTo(hw - hs*0.4, hh - hs*0.4); targetCtx.lineTo(hw + hs*0.4, hh + hs*0.4); targetCtx.stroke();
+
+      // Top-Right Delete Handle (Red Circle)
+      targetCtx.fillStyle = '#EF4444';
+      targetCtx.beginPath(); targetCtx.arc(hw, -hh, hs, 0, Math.PI * 2); targetCtx.fill();
+      targetCtx.strokeStyle = '#FFF'; targetCtx.lineWidth = 3;
+      targetCtx.beginPath();
+      targetCtx.moveTo(hw - hs*0.35, -hh - hs*0.35); targetCtx.lineTo(hw + hs*0.35, -hh + hs*0.35);
+      targetCtx.moveTo(hw + hs*0.35, -hh - hs*0.35); targetCtx.lineTo(hw - hs*0.35, -hh + hs*0.35);
+      targetCtx.stroke();
+
+      // Bottom-Left Rotate Handle (White Circle)
+      targetCtx.fillStyle = '#FFFFFF';
+      targetCtx.beginPath(); targetCtx.arc(-hw, hh, hs, 0, Math.PI * 2); targetCtx.fill();
+      targetCtx.strokeStyle = '#09090C'; targetCtx.lineWidth = 3;
+      targetCtx.beginPath(); targetCtx.arc(-hw, hh, hs*0.42, 0.4, Math.PI * 1.65); targetCtx.stroke();
+
       targetCtx.restore();
     }
   }
@@ -552,67 +676,172 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false) {
 
 function getSelected() { return state.layers.find(l => l.id === state.selectedId); }
 
-let isDragging = false, dragStartX = 0, dragStartY = 0, origX = 0, origY = 0;
+/* ON-CANVAS INTERACTION: TAP TO SELECT, DRAG, RESIZE, ROTATE, DELETE */
+let dragMode = null; // 'move' | 'resize' | 'rotate'
+let startPt = { x: 0, y: 0 }, origState = {};
+
 function getCanvasPoint(e) {
   const rect = canvas.getBoundingClientRect();
-  const cx = e.touches ? e.touches[0].clientX : e.clientX;
-  const cy = e.touches ? e.touches[0].clientY : e.clientY;
-  return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+  return {
+    x: (e.clientX - rect.left) * (canvas.width / rect.width),
+    y: (e.clientY - rect.top) * (canvas.height / rect.height)
+  };
 }
+
+function toLocal(pt, l) {
+  const dx = pt.x - l.x, dy = pt.y - l.y;
+  const rad = -(l.rotation || 0) * Math.PI / 180;
+  return { x: dx * Math.cos(rad) - dy * Math.sin(rad), y: dx * Math.sin(rad) + dy * Math.cos(rad) };
+}
+
 canvas.addEventListener('pointerdown', e => {
-  const pt = getCanvasPoint(e), sel = getSelected();
-  if (sel && !sel.locked) { isDragging = true; dragStartX = pt.x; dragStartY = pt.y; origX = sel.x; origY = sel.y; }
+  canvas.setPointerCapture(e.pointerId);
+  const pt = getCanvasPoint(e);
+  const sel = getSelected();
+  const hitR = Math.max(36, state.width * 0.045);
+
+  if (sel && sel.visible && !sel.locked) {
+    const box = getLayerBox(sel);
+    const hw = box.w / 2, hh = box.h / 2;
+    const lp = toLocal(pt, sel);
+
+    // Delete handle (Top-Right)
+    if (Math.hypot(lp.x - hw, lp.y + hh) < hitR) {
+      delLayer(sel.id); return;
+    }
+    // Resize handle (Bottom-Right)
+    if (Math.hypot(lp.x - hw, lp.y - hh) < hitR) {
+      dragMode = 'resize'; startPt = pt;
+      origState = { size: sel.size, w: sel.w, h: sel.h, dist: Math.hypot(pt.x - sel.x, pt.y - sel.y) };
+      return;
+    }
+    // Rotate handle (Bottom-Left)
+    if (Math.hypot(lp.x + hw, lp.y - hh) < hitR) {
+      dragMode = 'rotate'; startPt = pt;
+      origState = { rot: sel.rotation || 0, angle: Math.atan2(pt.y - sel.y, pt.x - sel.x) };
+      return;
+    }
+  }
+
+  // Hit-test all layers from top to bottom to select directly on canvas
+  let hit = null;
+  for (let i = state.layers.length - 1; i >= 0; i--) {
+    const l = state.layers[i];
+    if (!l.visible) continue;
+    const box = getLayerBox(l);
+    const lp = toLocal(pt, l);
+    if (Math.abs(lp.x) <= box.w / 2 + 16 && Math.abs(lp.y) <= box.h / 2 + 16) {
+      hit = l; break;
+    }
+  }
+
+  if (hit) {
+    state.selectedId = hit.id;
+    if (!hit.locked) {
+      dragMode = 'move'; startPt = pt; origState = { x: hit.x, y: hit.y };
+    }
+    renderCanvas(); renderInspector();
+  } else {
+    state.selectedId = null;
+    renderCanvas(); renderInspector();
+  }
 });
+
 canvas.addEventListener('pointermove', e => {
-  if (!isDragging) return;
+  if (!dragMode) return;
   const sel = getSelected(); if (!sel || sel.locked) return;
   const pt = getCanvasPoint(e);
-  sel.x = Math.round(origX + (pt.x - dragStartX));
-  sel.y = Math.round(origY + (pt.y - dragStartY));
-  if (Math.abs(sel.x - state.width/2) < 16) sel.x = state.width/2;
-  if (Math.abs(sel.y - state.height/2) < 16) sel.y = state.height/2;
+
+  if (dragMode === 'move') {
+    sel.x = Math.round(origState.x + (pt.x - startPt.x));
+    sel.y = Math.round(origState.y + (pt.y - startPt.y));
+    if (Math.abs(sel.x - state.width/2) < 16) sel.x = state.width/2;
+    if (Math.abs(sel.y - state.height/2) < 16) sel.y = state.height/2;
+  } else if (dragMode === 'resize') {
+    const newDist = Math.max(20, Math.hypot(pt.x - sel.x, pt.y - sel.y));
+    const ratio = newDist / Math.max(20, origState.dist);
+    if (sel.type === 'text' || sel.type === 'glow') {
+      sel.size = Math.max(18, Math.min(450, Math.round(origState.size * ratio)));
+    } else {
+      sel.w = Math.max(40, Math.round(origState.w * ratio));
+      sel.h = Math.max(40, Math.round(origState.h * ratio));
+    }
+  } else if (dragMode === 'rotate') {
+    const ang = Math.atan2(pt.y - sel.y, pt.x - sel.x);
+    sel.rotation = Math.round(origState.rot + (ang - origState.angle) * 180 / Math.PI);
+  }
   renderCanvas();
 });
-window.addEventListener('pointerup', () => { if (isDragging) { isDragging = false; saveHistory(); } });
 
+window.addEventListener('pointerup', () => {
+  if (dragMode) { dragMode = null; saveHistory(); renderInspector(); }
+});
+
+/* FULL-SCREEN REAL PREVIEW */
+function openFullPreview() {
+  const tmp = document.createElement('canvas');
+  tmp.width = state.width; tmp.height = state.height;
+  renderCanvas(tmp.getContext('2d'), 1, false, true);
+  document.getElementById('previewImg').src = tmp.toDataURL('image/png');
+  document.getElementById('previewOverlay').classList.add('open');
+}
+function closeFullPreview() {
+  document.getElementById('previewOverlay').classList.remove('open');
+}
+
+/* ADD LAYERS */
 function addTextLayer() {
   const l = {
     id: Date.now(), type: 'text', name: 'New Text', text: 'NEW TEXT',
-    x: state.width/2, y: state.height/2, size: Math.round(state.width * 0.06),
-    color: '#F3D97A', gold3d: true, stroke: '#000000', strokeW: 4,
-    glow: 15, glowColor: '#D4AF37', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false
+    x: state.width/2, y: state.height/2, size: Math.round(state.width * 0.075),
+    color: '#FFFFFF', metallic: false, depth3d: 0, stroke: '#000000', strokeW: 4,
+    glow: 16, glowColor: '#00F0FF', shadowBlur: 8, shadowY: 4, letterSpacing: 1,
+    font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false
+  };
+  state.layers.push(l); state.selectedId = l.id; saveHistory();
+  setToolTab('edit'); renderCanvas();
+}
+function addGlowLayer(color) {
+  const l = { id: Date.now(), type: 'glow', name: 'Glow Orb', x: state.width/2, y: state.height/2, size: 360, color, opacity: 0.45, rotation: 0, visible: true, locked: false };
+  state.layers.push(l); state.selectedId = l.id; saveHistory(); renderCanvas(); renderInspector();
+}
+function addShape(shape) {
+  const l = {
+    id: Date.now(), type: 'shape', shape, name: shape === 'ring' ? 'Gold Ring' : shape === 'box' ? 'Badge Box' : 'Divider Line',
+    x: state.width/2, y: state.height/2,
+    w: shape === 'line' ? 520 : 340, h: shape === 'line' ? 8 : (shape === 'box' ? 120 : 340),
+    color: '#E5C158', strokeW: 16, glow: 14, glowColor: '#E5C158', rotation: 0, opacity: 1, visible: true, locked: false
   };
   state.layers.push(l); state.selectedId = l.id; saveHistory(); setToolTab('edit'); renderCanvas();
 }
-function addGlowLayer(color) {
-  const l = { id: Date.now(), type: 'glow', name: 'Light Glow', x: state.width/2, y: state.height/2, size: 360, color, opacity: 0.45, visible: true, locked: false };
-  state.layers.push(l); state.selectedId = l.id; saveHistory(); renderCanvas(); renderInspector();
-}
-function addRingLayer() {
-  const l = { id: Date.now(), type: 'ring', name: 'Gold Ring', x: state.width/2, y: state.height/2, size: 260, color: '#D4AF37', strokeW: 16, opacity: 1, visible: true, locked: false };
-  state.layers.push(l); state.selectedId = l.id; saveHistory(); renderCanvas(); renderInspector();
-}
-function triggerImageUpload() { document.getElementById('imgFileInput').click(); }
+
+function triggerImageUpload(target) { uploadTarget = target; document.getElementById('imgFileInput').click(); }
 function handleImageUpload(e) {
   const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const maxDim = Math.min(state.width, state.height) * 0.65;
-      const ratio = Math.min(maxDim / img.width, maxDim / img.height);
-      const l = {
-        id: Date.now(), type: 'image', name: file.name.slice(0, 18), src: ev.target.result, _imgObj: img,
-        x: state.width/2, y: state.height/2, w: Math.round(img.width * ratio), h: Math.round(img.height * ratio),
-        rotation: 0, opacity: 1, glow: 0, glowColor: '#D4AF37', visible: true, locked: false
-      };
-      state.layers.push(l); state.selectedId = l.id; saveHistory(); setToolTab('edit'); renderCanvas();
+      if (uploadTarget === 'bg') {
+        bgImgObj = img; state.bgType = 'image'; state.bgImgSrc = ev.target.result;
+        saveHistory(); renderCanvas(); renderInspector();
+      } else {
+        const maxDim = Math.min(state.width, state.height) * 0.65;
+        const ratio = Math.min(maxDim / img.width, maxDim / img.height);
+        const l = {
+          id: Date.now(), type: 'image', name: file.name.slice(0, 16), src: ev.target.result, _imgObj: img,
+          x: state.width/2, y: state.height/2, w: Math.round(img.width * ratio), h: Math.round(img.height * ratio),
+          rotation: 0, opacity: 1, glow: 0, glowColor: '#E5C158', visible: true, locked: false
+        };
+        state.layers.push(l); state.selectedId = l.id; saveHistory(); setToolTab('edit'); renderCanvas();
+      }
     };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file); e.target.value = '';
 }
 
+/* TABS & INSPECTOR */
 function setToolTab(tab) {
   currentToolTab = tab;
   document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
@@ -620,47 +849,57 @@ function setToolTab(tab) {
   if (el) el.classList.add('active');
   renderInspector();
 }
-function updateSel(key, val) { const sel = getSelected(); if (!sel) return; sel[key] = val; renderCanvas(); }
-function copyStyle() {
-  const sel = getSelected(); if (!sel || sel.type !== 'text') return toast('Select a text layer');
-  copiedStyle = { color: sel.color, gold3d: sel.gold3d, stroke: sel.stroke, strokeW: sel.strokeW, glow: sel.glow, glowColor: sel.glowColor, font: sel.font };
-  toast('Style Copied');
-}
-function pasteStyle() {
-  const sel = getSelected(); if (!sel || sel.type !== 'text' || !copiedStyle) return toast('Copy a style first');
-  Object.assign(sel, copiedStyle); saveHistory(); renderCanvas(); renderInspector(); toast('Style Applied');
+function setEditSub(sub) { currentEditSub = sub; renderInspector(); }
+
+function updateSel(key, val, valSpanId) {
+  const sel = getSelected(); if (!sel) return;
+  sel[key] = val;
+  if (valSpanId) { const sp = document.getElementById(valSpanId); if (sp) sp.textContent = val; }
+  renderCanvas();
 }
 
 function renderInspector() {
+  const subBar = document.getElementById('subTabs');
   const panel = document.getElementById('inspectorPanel');
   const sel = getSelected();
 
   if (currentToolTab === 'bg') {
+    subBar.innerHTML = `<div class="sub-tab active">Canvas Background</div>`;
     panel.innerHTML = `
       <div class="ctrl-row">
-        <span class="ctrl-label">Color 1</span><input type="color" value="${state.bgColor1}" oninput="state.bgColor1=this.value;renderCanvas()">
-        <span class="ctrl-label" style="margin-left:12px;">Color 2</span><input type="color" value="${state.bgColor2}" oninput="state.bgColor2=this.value;renderCanvas()">
+        <span class="ctrl-label">Colors</span>
+        <input type="color" value="${state.bgColor1}" oninput="state.bgType='gradient';state.bgColor1=this.value;renderCanvas()">
+        <input type="color" value="${state.bgColor2}" oninput="state.bgType='gradient';state.bgColor2=this.value;renderCanvas()">
+        <button class="pill-btn" onclick="triggerImageUpload('bg')">+ BG Photo</button>
+      </div>
+      <div class="swatch-row" style="margin-bottom:10px;">
+        ${BG_PRESETS.map(p => `<div class="swatch" style="background:linear-gradient(135deg,${p[0]},${p[1]})" onclick="state.bgType='gradient';state.bgColor1='${p[0]}';state.bgColor2='${p[1]}';renderCanvas()"></div>`).join('')}
       </div>
       <div class="ctrl-row">
-        <span class="ctrl-label">Vignette</span><input type="range" min="0" max="0.85" step="0.05" value="${state.vignette}" oninput="state.vignette=parseFloat(this.value);renderCanvas()">
+        <span class="ctrl-label">Vignette</span>
+        <input type="range" min="0" max="0.85" step="0.05" value="${state.vignette}" oninput="state.vignette=parseFloat(this.value);renderCanvas()">
       </div>
     `;
     return;
   }
 
-  if (currentToolTab === 'fx') {
+  if (currentToolTab === 'elements') {
+    subBar.innerHTML = `<div class="sub-tab active">Add Glow & Shapes</div>`;
     panel.innerHTML = `
-      <div class="ctrl-row">
-        <button class="pill-btn pill-gold" onclick="addGlowLayer('#D4AF37')">+ Gold Glow</button>
+      <div class="ctrl-row" style="flex-wrap:wrap;">
+        <button class="pill-btn pill-gold" onclick="addGlowLayer('#E5C158')">+ Gold Glow</button>
         <button class="pill-btn" onclick="addGlowLayer('#FFFFFF')">+ White Noor</button>
-        <button class="pill-btn" onclick="addRingLayer()">+ Gold Ring</button>
+        <button class="pill-btn" onclick="addGlowLayer('#00F0FF')">+ Cyan Glow</button>
+        <button class="pill-btn" onclick="addShape('ring')">+ Ring</button>
+        <button class="pill-btn" onclick="addShape('box')">+ Badge Box</button>
+        <button class="pill-btn" onclick="addShape('line')">+ Divider Line</button>
       </div>
-      ${sel ? `<div class="ctrl-row"><span class="ctrl-label">Opacity</span><input type="range" min="0.1" max="1" step="0.05" value="${sel.opacity??1}" oninput="updateSel('opacity',parseFloat(this.value))"></div>` : ''}
     `;
     return;
   }
 
   if (currentToolTab === 'layers') {
+    subBar.innerHTML = `<div class="sub-tab active">Layers (${state.layers.length})</div>`;
     panel.innerHTML = state.layers.slice().reverse().map(l => `
       <div class="layer-row ${l.id===state.selectedId?'selected':''}" onclick="state.selectedId=${l.id};renderCanvas();renderInspector()">
         <span class="layer-title">${l.name || l.text || 'Layer'}</span>
@@ -673,42 +912,130 @@ function renderInspector() {
   }
 
   if (!sel) {
-    panel.innerHTML = `<div style="text-align:center;color:var(--muted);padding:14px;font-size:12px;">Select a layer or tap Text / Photo below.</div>`;
+    subBar.innerHTML = `<div class="sub-tab active">Tap any item on canvas</div>`;
+    panel.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px;font-size:12px;">Canvas par kisi bhi Text/Photo par tap karein ya neeche se +Text / +Photo add karein.</div>`;
     return;
   }
 
   if (sel.type === 'text') {
-    panel.innerHTML = `
-      <div class="ctrl-row">
-        <input class="ctrl-input" type="text" value="${sel.text}" oninput="updateSel('text',this.value);sel.name=this.value.slice(0,16)">
-        <button class="pill-btn ${sel.gold3d?'pill-gold':''}" onclick="updateSel('gold3d',!getSelected().gold3d);renderInspector()">3D Gold</button>
-      </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Size</span><input type="range" min="20" max="280" value="${sel.size}" oninput="updateSel('size',parseInt(this.value))">
-        <span class="ctrl-label" style="width:36px;">Glow</span><input type="range" min="0" max="50" value="${sel.glow||0}" oninput="updateSel('glow',parseInt(this.value))">
-      </div>
-      <div class="ctrl-row">
-        <input type="color" value="${sel.color}" oninput="updateSel('color',this.value);updateSel('gold3d',false)">
-        <span class="ctrl-label" style="width:44px;">Stroke</span><input type="range" min="0" max="16" value="${sel.strokeW||0}" oninput="updateSel('strokeW',parseInt(this.value))">
-        <button class="pill-btn" onclick="copyStyle()">Copy</button>
-        <button class="pill-btn" onclick="pasteStyle()">Paste</button>
-      </div>
-    `;
+    const subs = [
+      ['basic', 'Text & Size'], ['color3d', 'Color & 3D'], ['glow', 'Glow FX'], ['stroke', 'Stroke & Shadow'], ['font', 'Font & Space']
+    ];
+    subBar.innerHTML = subs.map(s => `<div class="sub-tab ${currentEditSub===s[0]?'active':''}" onclick="setEditSub('${s[0]}')">${s[1]}</div>`).join('');
+
+    if (currentEditSub === 'basic') {
+      panel.innerHTML = `
+        <div class="ctrl-row">
+          <input class="ctrl-input" type="text" value="${sel.text}" oninput="updateSel('text',this.value);sel.name=this.value.slice(0,16)">
+          <button class="pill-btn" onclick="dupLayer(${sel.id})">Duplicate</button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Size</span>
+          <input type="range" min="20" max="320" value="${sel.size}" oninput="updateSel('size',parseInt(this.value),'v-size')">
+          <span class="ctrl-val" id="v-size">${sel.size}</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Rotate</span>
+          <input type="range" min="-180" max="180" value="${sel.rotation||0}" oninput="updateSel('rotation',parseInt(this.value),'v-rot')">
+          <span class="ctrl-val" id="v-rot">${sel.rotation||0}°</span>
+        </div>
+      `;
+    } else if (currentEditSub === 'color3d') {
+      panel.innerHTML = `
+        <div class="ctrl-row">
+          <span class="ctrl-label">Color</span>
+          <input type="color" value="${sel.color}" oninput="updateSel('metallic',false);updateSel('color',this.value)">
+          <button class="pill-btn ${sel.metallic?'pill-gold':''}" onclick="updateSel('metallic',!getSelected().metallic);renderInspector()">Gold Metallic</button>
+          <button class="pill-btn ${(sel.depth3d||0)>0?'pill-active':''}" onclick="updateSel('depth3d',(getSelected().depth3d||0)>0?0:6);renderInspector()">3D ${(sel.depth3d||0)>0?'ON':'OFF'}</button>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">3D Depth</span>
+          <input type="range" min="0" max="18" value="${sel.depth3d||0}" oninput="updateSel('depth3d',parseInt(this.value),'v-3d')">
+          <span class="ctrl-val" id="v-3d">${sel.depth3d||0}</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Opacity</span>
+          <input type="range" min="0.1" max="1" step="0.05" value="${sel.opacity??1}" oninput="updateSel('opacity',parseFloat(this.value))">
+        </div>
+      `;
+    } else if (currentEditSub === 'glow') {
+      panel.innerHTML = `
+        <div class="ctrl-row">
+          <span class="ctrl-label">Glow Color</span>
+          <input type="color" value="${sel.glowColor||'#E5C158'}" oninput="updateSel('glowColor',this.value)">
+          <div class="swatch-row">
+            ${GLOW_PRESETS.map(g => `<div class="swatch" style="background:${g.color};box-shadow:0 0 8px ${g.color}" onclick="updateSel('glowColor','${g.color}');if((getSelected().glow||0)<10)updateSel('glow',24);renderInspector()"></div>`).join('')}
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Intensity</span>
+          <input type="range" min="0" max="65" value="${sel.glow||0}" oninput="updateSel('glow',parseInt(this.value),'v-glow')">
+          <span class="ctrl-val" id="v-glow">${sel.glow||0}</span>
+        </div>
+      `;
+    } else if (currentEditSub === 'stroke') {
+      panel.innerHTML = `
+        <div class="ctrl-row">
+          <span class="ctrl-label">Stroke</span>
+          <input type="color" value="${sel.stroke||'#000000'}" oninput="updateSel('stroke',this.value)">
+          <input type="range" min="0" max="20" value="${sel.strokeW||0}" oninput="updateSel('strokeW',parseInt(this.value),'v-str')">
+          <span class="ctrl-val" id="v-str">${sel.strokeW||0}</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Shadow</span>
+          <input type="range" min="0" max="35" value="${sel.shadowBlur||0}" oninput="updateSel('shadowBlur',parseInt(this.value),'v-sh')">
+          <span class="ctrl-val" id="v-sh">${sel.shadowBlur||0}</span>
+        </div>
+      `;
+    } else {
+      panel.innerHTML = `
+        <div class="ctrl-row">
+          <span class="ctrl-label">Font</span>
+          <select class="ctrl-input" onchange="updateSel('font',this.value)">
+            <option value="Georgia" ${sel.font==='Georgia'?'selected':''}>Royal Serif (Georgia)</option>
+            <option value="sans-serif" ${sel.font==='sans-serif'?'selected':''}>Modern Bold (Sans)</option>
+            <option value="Impact" ${sel.font==='Impact'?'selected':''}>Poster Heavy (Impact)</option>
+            <option value="cursive" ${sel.font==='cursive'?'selected':''}>Stylish Script</option>
+            <option value="monospace" ${sel.font==='monospace'?'selected':''}>Tech Mono</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Spacing</span>
+          <input type="range" min="-4" max="25" value="${sel.letterSpacing||0}" oninput="updateSel('letterSpacing',parseInt(this.value),'v-sp')">
+          <span class="ctrl-val" id="v-sp">${sel.letterSpacing||0}</span>
+        </div>
+      `;
+    }
   } else if (sel.type === 'image') {
+    subBar.innerHTML = `<div class="sub-tab active">Photo / PNG Controls</div>`;
     panel.innerHTML = `
       <div class="ctrl-row">
-        <span class="ctrl-label">Scale</span><input type="range" min="80" max="${state.width}" value="${sel.w}" oninput="const r=getSelected().h/getSelected().w;updateSel('w',parseInt(this.value));updateSel('h',Math.round(parseInt(this.value)*r))">
+        <span class="ctrl-label">Size</span>
+        <input type="range" min="80" max="${state.width}" value="${sel.w}" oninput="const r=getSelected().h/getSelected().w;updateSel('w',parseInt(this.value));updateSel('h',Math.round(parseInt(this.value)*r))">
       </div>
       <div class="ctrl-row">
-        <span class="ctrl-label">Rotate</span><input type="range" min="-180" max="180" value="${sel.rotation||0}" oninput="updateSel('rotation',parseInt(this.value))">
-        <span class="ctrl-label" style="width:36px;">Glow</span><input type="range" min="0" max="45" value="${sel.glow||0}" oninput="updateSel('glow',parseInt(this.value))">
+        <span class="ctrl-label">Glow</span>
+        <input type="color" value="${sel.glowColor||'#E5C158'}" oninput="updateSel('glowColor',this.value)">
+        <input type="range" min="0" max="50" value="${sel.glow||0}" oninput="updateSel('glow',parseInt(this.value))">
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">Opacity</span>
+        <input type="range" min="0.1" max="1" step="0.05" value="${sel.opacity??1}" oninput="updateSel('opacity',parseFloat(this.value))">
       </div>
     `;
   } else {
+    subBar.innerHTML = `<div class="sub-tab active">Glow / Shape Controls</div>`;
     panel.innerHTML = `
       <div class="ctrl-row">
-        <span class="ctrl-label">Size</span><input type="range" min="50" max="700" value="${sel.size||300}" oninput="updateSel('size',parseInt(this.value))">
-        <input type="color" value="${sel.color||'#D4AF37'}" oninput="updateSel('color',this.value)">
+        <span class="ctrl-label">Color</span>
+        <input type="color" value="${sel.color||'#E5C158'}" oninput="updateSel('color',this.value)">
+        <div class="swatch-row">
+          ${GLOW_PRESETS.map(g => `<div class="swatch" style="background:${g.color}" onclick="updateSel('color','${g.color}')"></div>`).join('')}
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">Opacity</span>
+        <input type="range" min="0.1" max="1" step="0.05" value="${sel.opacity??1}" oninput="updateSel('opacity',parseFloat(this.value))">
       </div>
     `;
   }
@@ -717,7 +1044,7 @@ function renderInspector() {
 function toggleVis(id) { const l = state.layers.find(x=>x.id===id); if(l){l.visible=!l.visible; renderCanvas(); renderInspector();} }
 function dupLayer(id) {
   const l = state.layers.find(x=>x.id===id); if (!l) return;
-  const copy = { ...l, id: Date.now(), x: l.x + 25, y: l.y + 25 };
+  const copy = { ...l, id: Date.now(), x: l.x + 28, y: l.y + 28 };
   state.layers.push(copy); state.selectedId = copy.id; saveHistory(); renderCanvas(); renderInspector();
 }
 function delLayer(id) {
@@ -734,7 +1061,7 @@ function exportDesign(shareAfter) {
   const scale = parseInt(document.getElementById('expScale').value) || 1;
   const expCanvas = document.createElement('canvas');
   expCanvas.width = state.width * scale; expCanvas.height = state.height * scale;
-  renderCanvas(expCanvas.getContext('2d'), scale, fmt === 'png-trans');
+  renderCanvas(expCanvas.getContext('2d'), scale, fmt === 'png-trans', true);
 
   const isJpg = fmt === 'jpg';
   const dataUrl = expCanvas.toDataURL(isJpg ? 'image/jpeg' : 'image/png', 0.96);
