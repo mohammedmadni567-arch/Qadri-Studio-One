@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Qadri Studio One Pro</title>
+<title>Qadri Studio One v2</title>
 <style>
   :root {
-    --bg: #09090C;
-    --surface: #131318;
-    --surface2: #1C1C24;
-    --border: rgba(255, 255, 255, 0.09);
+    --bg: #08080B;
+    --surface: #121217;
+    --surface2: #1B1B23;
+    --surface3: #242430;
+    --border: rgba(255, 255, 255, 0.085);
     --gold: #E5C158;
-    --text: #F4F4F6;
-    --muted: #8E8E9A;
+    --gold-dim: rgba(229, 193, 88, 0.16);
+    --cyan: #00E5FF;
+    --text: #F4F4F7;
+    --muted: #8E8E9E;
     --danger: #EF4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -23,13 +26,14 @@
 
   /* Top Bar */
   .topbar {
-    height: 50px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+    height: 48px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
     background: var(--bg); border-bottom: 1px solid var(--border); flex-shrink: 0;
   }
   .brand { display: flex; align-items: center; gap: 9px; }
   .brand-logo { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid rgba(229,193,88,0.5); }
-  .brand-title { font-size: 15px; font-weight: 700; }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
   .brand-title span { color: var(--gold); }
+  .v-badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(229,193,88,0.35); }
 
   .icon-btn {
     width: 34px; height: 34px; border-radius: 8px; background: transparent; border: none;
@@ -44,20 +48,29 @@
     display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
   }
   .pill-btn:active { opacity: 0.78; }
-  .pill-gold { background: linear-gradient(135deg, #F0D27A, #C99D28); color: #09090C; border: none; font-weight: 700; }
-  .pill-active { background: rgba(229,193,88,0.18); border-color: var(--gold); color: var(--gold); }
+  .pill-gold { background: linear-gradient(135deg, #F3D57C, #C49622); color: #08080B; border: none; font-weight: 800; }
 
-  /* Home Screen */
+  /* HOME SCREEN */
   .home-body { flex: 1; overflow-y: auto; padding: 14px; }
-  .hero-new {
-    width: 100%; height: 92px; border-radius: 16px; cursor: pointer;
-    background: linear-gradient(135deg, #E8C766 0%, #B88A1E 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    color: #09090C; box-shadow: 0 8px 24px rgba(229, 193, 88, 0.16);
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+  .hero-card {
+    height: 94px; border-radius: 15px; padding: 12px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
   }
-  .hero-plus { width: 32px; height: 32px; border-radius: 50%; background: #09090C; color: #F0D27A; display: grid; place-items: center; }
-  .hero-plus svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.6; }
-  .hero-new span { font-size: 14px; font-weight: 800; }
+  .hero-card:active { transform: scale(0.98); }
+  .hero-new {
+    background: linear-gradient(135deg, #ECD077 0%, #B88A1E 100%); color: #08080B;
+    box-shadow: 0 8px 22px rgba(229, 193, 88, 0.16);
+  }
+  .hero-ai {
+    background: linear-gradient(135deg, #1B1D2E 0%, #14141D 100%); color: var(--text);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+  }
+  .hero-icon { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; }
+  .hero-new .hero-icon { background: #08080B; color: #F0D27A; }
+  .hero-ai .hero-icon { background: rgba(0,229,255,0.14); color: var(--cyan); }
+  .hero-card b { font-size: 13px; font-weight: 800; }
+  .hero-card small { font-size: 10px; opacity: 0.78; }
 
   .section-head { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 9px; font-size: 13px; font-weight: 700; }
   .section-head small { font-size: 11px; color: var(--muted); font-weight: 500; }
@@ -67,143 +80,182 @@
 
   .ratio-chip {
     flex-shrink: 0; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 9px 14px; cursor: pointer; text-align: center;
+    border-radius: 10px; padding: 8px 13px; cursor: pointer; text-align: center;
   }
   .ratio-chip b { display: block; font-size: 12px; color: var(--text); }
   .ratio-chip span { font-size: 10px; color: var(--muted); }
 
   .cat-tab {
     padding: 6px 13px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
-    font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; font-weight: 600;
+    font-size: 11.5px; color: var(--muted); white-space: nowrap; cursor: pointer; font-weight: 600;
   }
   .cat-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
   .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; padding-bottom: 24px; }
   .tpl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; position: relative; }
-  .tpl-thumb { height: 108px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; position: relative; }
+  .tpl-thumb { height: 106px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; position: relative; }
   .tpl-star { position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,0.65); color: var(--gold); display: grid; place-items: center; font-size: 11px; }
-  .tpl-foot { padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; }
-  .tpl-foot b { font-size: 12px; }
-  .tpl-foot span { font-size: 10px; color: var(--muted); }
+  .tpl-foot { padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .tpl-foot b { font-size: 11.5px; }
+  .tpl-foot span { font-size: 10px; color: var(--gold); font-weight: 700; }
 
-  /* Editor Workspace */
+  /* EDITOR STAGE */
   .canvas-stage {
     flex: 1; display: flex; align-items: center; justify-content: center; position: relative;
-    background: #040406; overflow: hidden; padding: 14px;
+    background: #030305; overflow: hidden; padding: 10px 12px; min-height: 160px;
   }
   #studioCanvas {
-    max-width: 100%; max-height: 100%; box-shadow: 0 12px 34px rgba(0,0,0,0.85);
+    max-width: 100%; max-height: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.9);
     border: 1px solid rgba(255,255,255,0.1); background: #0B192C; touch-action: none;
   }
-
-  /* Full-Screen Preview Floating Button (Expand Arrows) */
-  .preview-fab {
-    position: absolute; bottom: 12px; right: 12px; width: 38px; height: 38px; border-radius: 10px;
-    background: rgba(19, 19, 24, 0.82); backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,255,255,0.18); color: #FFF; display: grid; place-items: center;
-    cursor: pointer; z-index: 20;
+  .stage-fabs { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; z-index: 20; }
+  .stage-fab {
+    width: 34px; height: 34px; border-radius: 9px; background: rgba(18,18,23,0.86);
+    border: 1px solid rgba(255,255,255,0.18); color: #FFF; display: grid; place-items: center; cursor: pointer;
   }
-  .preview-fab:active { transform: scale(0.92); }
-  .preview-fab svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .stage-fab svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Fullscreen Preview Overlay */
-  .preview-overlay {
-    position: fixed; inset: 0; background: #000; z-index: 200; display: none;
-    flex-direction: column; align-items: center; justify-content: center; padding: 12px;
+  /* CAPCUT-STYLE STACKED MULTI-LAYER TRACK BAR */
+  .track-panel {
+    background: #0D0D11; border-top: 1px solid var(--border); padding: 6px 10px;
+    max-height: 92px; overflow-y: auto; flex-shrink: 0;
   }
-  .preview-overlay.open { display: flex; }
-  .preview-overlay img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 0 40px rgba(0,0,0,0.9); }
-  .preview-close {
-    position: fixed; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
-    background: rgba(25,25,30,0.85); border: 1px solid rgba(255,255,255,0.22); color: #FFF;
-    display: grid; place-items: center; cursor: pointer; z-index: 210;
+  .track-bar {
+    display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 8px;
+    border-radius: 6px; margin-bottom: 4px; cursor: pointer; font-size: 11px; font-weight: 600;
+    border: 1.5px solid transparent; transition: border-color 0.12s;
+  }
+  .track-bar:last-child { margin-bottom: 0; }
+  .track-bar.type-text { background: rgba(229, 193, 88, 0.16); color: #F7DF94; }
+  .track-bar.type-image { background: rgba(0, 229, 255, 0.14); color: #7CF3FF; }
+  .track-bar.type-glow { background: rgba(168, 85, 247, 0.18); color: #D8B4FE; }
+  .track-bar.type-shape { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+  .track-bar.type-bg { background: rgba(148, 163, 184, 0.12); color: #CBD5E1; }
+  .track-bar.selected { border-color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
+  .track-tag {
+    font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+    background: rgba(0,0,0,0.4); text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .track-act {
+    background: rgba(0,0,0,0.35); border: none; color: inherit; width: 22px; height: 20px;
+    border-radius: 4px; display: grid; place-items: center; cursor: pointer; font-size: 10px;
   }
 
-  /* Sub-tabs inside Inspector */
-  .sub-tabs {
-    display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 6px;
+  /* CAPCUT DRAWER (TABS + VISUAL GRIDS + ALIGHT MOTION SLIDERS) */
+  .drawer-tabs {
+    display: flex; gap: 4px; overflow-x: auto; padding: 7px 10px 6px;
     background: var(--surface); border-top: 1px solid var(--border); flex-shrink: 0; scrollbar-width: none;
   }
-  .sub-tabs::-webkit-scrollbar { display: none; }
-  .sub-tab {
+  .drawer-tabs::-webkit-scrollbar { display: none; }
+  .d-tab {
     padding: 5px 11px; border-radius: 7px; font-size: 11px; font-weight: 600;
-    color: var(--muted); background: var(--surface2); border: 1px solid transparent; white-space: nowrap; cursor: pointer;
+    color: var(--muted); background: transparent; border: none; white-space: nowrap; cursor: pointer; position: relative;
   }
-  .sub-tab.active { color: var(--gold); border-color: rgba(229,193,88,0.5); background: rgba(229,193,88,0.12); }
+  .d-tab.active { color: var(--text); background: var(--surface2); }
+  .d-tab.active::after {
+    content: ""; position: absolute; bottom: 0; left: 22%; right: 22%; height: 2px;
+    background: var(--gold); border-radius: 2px;
+  }
 
-  /* Inspector Body */
-  .inspector {
-    background: var(--surface); padding: 8px 14px 10px;
-    height: 165px; overflow-y: auto; flex-shrink: 0;
+  .drawer-body {
+    background: var(--surface); padding: 8px 12px 10px;
+    height: 196px; overflow-y: auto; flex-shrink: 0;
   }
-  .ctrl-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .ctrl-row:last-child { margin-bottom: 2px; }
-  .ctrl-label { font-size: 11px; color: var(--muted); width: 54px; flex-shrink: 0; font-weight: 500; }
-  .ctrl-val { font-size: 11px; color: var(--gold); width: 32px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+  /* Visual Grid Cards (CapCut Style) */
+  .visual-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .visual-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .v-card {
+    background: var(--surface2); border: 1.5px solid var(--border); border-radius: 10px;
+    overflow: hidden; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  }
+  .v-card:active { transform: scale(0.95); }
+  .v-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(229,193,88,0.3); }
+  .v-thumb {
+    width: 100%; height: 52px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px; position: relative; overflow: hidden;
+  }
+  .v-label {
+    width: 100%; font-size: 9.5px; font-weight: 600; color: var(--muted); text-align: center;
+    padding: 4px 3px; background: rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .v-card.active .v-label { color: var(--gold); }
+
+  /* Alight Motion Precision Slider */
+  .am-row { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+  .am-row:last-child { margin-bottom: 2px; }
+  .am-label { font-size: 11px; color: var(--muted); width: 64px; flex-shrink: 0; font-weight: 600; }
+  .am-slider-wrap { flex: 1; display: flex; align-items: center; position: relative; }
+  .am-range {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; outline: none; cursor: pointer;
+  }
+  .am-range::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 4px; background: var(--track-bg, #2B2B36);
+  }
+  .am-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: -6px;
+    border-radius: 50%; background: #FFF; border: 2.5px solid var(--gold); box-shadow: 0 0 8px rgba(229,193,88,0.45);
+  }
+  .am-val {
+    min-width: 44px; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--gold);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 5px;
+    font-variant-numeric: tabular-nums; cursor: pointer;
+  }
+
   .ctrl-input {
     flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    padding: 7px 10px; border-radius: 8px; font-size: 12px; outline: none;
+    padding: 8px 10px; border-radius: 8px; font-size: 12.5px; outline: none; user-select: text;
   }
   .ctrl-input:focus { border-color: var(--gold); }
+  input[type="color"] { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 7px; background: transparent; padding: 0; flex-shrink: 0; }
 
-  /* Smooth Big-Hit-Area Slider */
-  input[type="range"] {
-    -webkit-appearance: none; appearance: none; flex: 1; height: 24px;
-    background: transparent; outline: none; cursor: pointer;
-  }
-  input[type="range"]::-webkit-slider-runnable-track {
-    height: 4px; background: #2D2D38; border-radius: 4px;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -7px;
-    border-radius: 50%; background: #FFF; border: 2.5px solid var(--gold); box-shadow: 0 2px 6px rgba(0,0,0,0.6);
-  }
-  input[type="color"] {
-    width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 7px;
-    background: transparent; padding: 0; cursor: pointer; flex-shrink: 0;
-  }
-
-  .swatch-row { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; }
+  .swatch-row { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; flex: 1; }
   .swatch-row::-webkit-scrollbar { display: none; }
-  .swatch {
-    width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
-    flex-shrink: 0; cursor: pointer;
-  }
+  .swatch { width: 25px; height: 25px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22); flex-shrink: 0; cursor: pointer; }
 
   /* Bottom Bar */
   .bottom-bar {
-    height: 56px; background: var(--bg); border-top: 1px solid var(--border);
+    height: 54px; background: var(--bg); border-top: 1px solid var(--border);
     display: flex; align-items: center; overflow-x: auto; justify-content: space-around; flex-shrink: 0;
   }
   .tool-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    color: var(--muted); font-size: 10px; font-weight: 600; background: none; border: none;
-    cursor: pointer; padding: 5px 8px; min-width: 54px;
+    color: var(--muted); font-size: 9.5px; font-weight: 600; background: none; border: none;
+    cursor: pointer; padding: 4px 6px; min-width: 50px;
   }
-  .tool-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .tool-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .tool-btn.active { color: var(--gold); }
+  .tool-btn.ai-accent { color: var(--cyan); }
 
-  /* Layer Row */
-  .layer-row {
-    display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 8px;
-    background: var(--bg); border: 1px solid transparent; margin-bottom: 6px;
+  /* Fullscreen Preview & Modals */
+  .preview-overlay {
+    position: fixed; inset: 0; background: #000; z-index: 200; display: none;
+    align-items: center; justify-content: center; padding: 12px;
   }
-  .layer-row.selected { border-color: var(--gold); background: rgba(229,193,88,0.09); }
-  .layer-title { flex: 1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preview-overlay.open { display: flex; }
+  .preview-overlay img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .preview-close {
+    position: fixed; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(25,25,30,0.85); border: 1px solid rgba(255,255,255,0.22); color: #FFF;
+    display: grid; place-items: center; cursor: pointer;
+  }
 
-  /* Modal Sheet */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.76); display: none;
-    align-items: flex-end; justify-content: center; z-index: 150;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none;
+    align-items: flex-end; justify-content: center; z-index: 160;
   }
   .modal-bg.open { display: flex; }
   .modal-sheet {
     width: 100%; max-width: 440px; background: var(--surface); border-top: 1px solid var(--border);
     border-radius: 18px 18px 0 0; padding: 18px 16px 24px;
   }
-  .modal-sheet h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
-  .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+  .modal-sheet h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
   .modal-actions .pill-btn { flex: 1; justify-content: center; padding: 10px; }
+
+  .progress-track { width: 100%; height: 6px; background: var(--surface3); border-radius: 6px; overflow: hidden; margin: 12px 0; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width 0.25s; }
 </style>
 </head>
 <body>
@@ -214,17 +266,26 @@
     <div class="brand">
       <img src="app_logo.png" class="brand-logo" alt="Q1" onerror="this.style.display='none'" />
       <div class="brand-title">Qadri <span>Studio</span></div>
+      <span class="v-badge">v2 PRO</span>
     </div>
     <button class="pill-btn" onclick="openBlankEditor(1080,1080)">1:1 Logo</button>
   </div>
 
   <div class="home-body">
-    <div class="hero-new" onclick="openBlankEditor(1280,720)">
-      <div class="hero-plus"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
-      <span>New Project</span>
+    <div class="hero-grid">
+      <div class="hero-card hero-new" onclick="openBlankEditor(1280,720)">
+        <div class="hero-icon"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <b>New Project</b>
+        <small>CapCut + Alight Engine</small>
+      </div>
+      <div class="hero-card hero-ai" onclick="startAIToolFromHome()">
+        <div class="hero-icon"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <b>AI Layer Split</b>
+        <small>Thumbnail to Layers</small>
+      </div>
     </div>
 
-    <div class="section-head">Canvas Sizes <small>Tap to start</small></div>
+    <div class="section-head">Canvas Sizes <small>Tap to create</small></div>
     <div class="h-scroll">
       <div class="ratio-chip" onclick="openBlankEditor(1280,720)"><b>16:9</b><span>YouTube</span></div>
       <div class="ratio-chip" onclick="openBlankEditor(1080,1080)"><b>1:1</b><span>Logo / DP</span></div>
@@ -233,7 +294,7 @@
       <div class="ratio-chip" onclick="openBlankEditor(2560,1440)"><b>Banner</b><span>Channel</span></div>
     </div>
 
-    <div class="section-head">Templates <small>Hold 1s to Save</small></div>
+    <div class="section-head">Template Vault <small>Hold 1s to ★ Save</small></div>
     <div class="h-scroll" id="catTabs"></div>
     <div class="tpl-grid" id="templateGrid"></div>
   </div>
@@ -242,31 +303,36 @@
 <!-- EDITOR SCREEN -->
 <div id="editorScreen" class="screen">
   <div class="topbar">
-    <div style="display:flex;align-items:center;gap:3px;">
+    <div style="display:flex;align-items:center;gap:2px;">
       <button class="icon-btn" onclick="goHome()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
       <button class="icon-btn" onclick="undo()"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
       <button class="icon-btn" onclick="redo()"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
     </div>
     <div style="font-size:11.5px;color:var(--muted);font-weight:600;" id="canvasSizeLabel">1280×720</div>
-    <button class="pill-btn pill-gold" onclick="openExportModal()">Export</button>
+    <button class="pill-btn pill-gold" onclick="openExportModal()">Export 2K</button>
   </div>
 
+  <!-- CANVAS STAGE -->
   <div class="canvas-stage">
     <canvas id="studioCanvas"></canvas>
-    <!-- Full-Screen Real Size Preview Button (Diagonal Expand Arrows) -->
-    <button class="preview-fab" onclick="openFullPreview()" title="Full Screen Preview">
-      <svg viewBox="0 0 24 24">
-        <polyline points="15 3 21 3 21 9"/>
-        <polyline points="9 21 3 21 3 15"/>
-        <line x1="21" y1="3" x2="14" y2="10"/>
-        <line x1="3" y1="21" x2="10" y2="14"/>
-      </svg>
-    </button>
+    <div class="stage-fabs">
+      <button class="stage-fab" onclick="openFullPreview()" title="Full Screen Preview">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <div class="sub-tabs" id="subTabs"></div>
-  <div class="inspector" id="inspectorPanel"></div>
+  <!-- STACKED MULTI-LAYER TRACK BAR -->
+  <div class="track-panel" id="trackStack"></div>
 
+  <!-- CONTEXTUAL CAPCUT DRAWER -->
+  <div class="drawer-tabs" id="drawerTabs"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+
+  <!-- BOTTOM PRO TOOLBAR -->
   <div class="bottom-bar">
     <button class="tool-btn active" id="tab-edit" onclick="setToolTab('edit')">
       <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -276,26 +342,30 @@
       <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
       +Text
     </button>
-    <button class="tool-btn" id="tab-img" onclick="triggerImageUpload('layer')">
+    <button class="tool-btn" id="tab-fx" onclick="setToolTab('fx')">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Effects
+    </button>
+    <button class="tool-btn" id="tab-photo" onclick="triggerImageUpload('layer')">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
       +Photo
     </button>
-    <button class="tool-btn" id="tab-elements" onclick="setToolTab('elements')">
-      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      FX/Shape
+    <button class="tool-btn ai-accent" id="tab-ai" onclick="triggerAISplit()">
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+      AI Split
+    </button>
+    <button class="tool-btn" id="tab-shapes" onclick="setToolTab('shapes')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="17" cy="17" r="4"/><polygon points="17 3 21 11 13 11"/></svg>
+      Shapes
     </button>
     <button class="tool-btn" id="tab-bg" onclick="setToolTab('bg')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>
       Canvas
     </button>
-    <button class="tool-btn" id="tab-layers" onclick="setToolTab('layers')">
-      <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-      Layers
-    </button>
   </div>
 </div>
 
-<!-- FULL-SCREEN REAL PREVIEW OVERLAY -->
+<!-- FULLSCREEN REAL PREVIEW -->
 <div class="preview-overlay" id="previewOverlay" onclick="closeFullPreview()">
   <button class="preview-close" onclick="closeFullPreview()">
     <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.2">
@@ -306,22 +376,24 @@
   <img id="previewImg" alt="Preview" />
 </div>
 
+<!-- HIDDEN FILE INPUTS -->
 <input type="file" id="imgFileInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+<input type="file" id="aiFileInput" accept="image/*" style="display:none" onchange="handleAISplitUpload(event)" />
 
 <!-- EXPORT SHEET -->
 <div class="modal-bg" id="exportModal" onclick="if(event.target===this)closeExportModal()">
   <div class="modal-sheet">
     <h3>Export HD Design</h3>
-    <div class="ctrl-row">
-      <span class="ctrl-label">Format</span>
+    <div class="am-row">
+      <span class="am-label">Format</span>
       <select id="expFormat" class="ctrl-input">
         <option value="png">PNG (Lossless HD)</option>
         <option value="png-trans">Transparent PNG (Logo)</option>
         <option value="jpg">JPG (YouTube / Fast)</option>
       </select>
     </div>
-    <div class="ctrl-row">
-      <span class="ctrl-label">Quality</span>
+    <div class="am-row">
+      <span class="am-label">Resolution</span>
       <select id="expScale" class="ctrl-input">
         <option value="1">1080p Standard</option>
         <option value="2" selected>2K Ultra Sharp (2x)</option>
@@ -334,36 +406,77 @@
   </div>
 </div>
 
+<!-- AI PROCESSING MODAL -->
+<div class="modal-bg" id="aiModal">
+  <div class="modal-sheet">
+    <h3 style="color:var(--cyan);">AI Thumbnail Layer Extractor</h3>
+    <div id="aiStatus" style="font-size:12px;color:var(--muted);">Preparing AI OCR & Layer Split...</div>
+    <div class="progress-track"><div class="progress-fill" id="aiProgressBar"></div></div>
+    <div style="font-size:11px;color:var(--muted);">Thumbnail ka text aur background alag-alag editable layers mein nikala ja raha hai.</div>
+  </div>
+</div>
+
 <script>
 const canvas = document.getElementById('studioCanvas');
 const ctx = canvas.getContext('2d');
 
 let state = {
   width: 1280, height: 720, bgType: 'gradient', bgColor1: '#071526', bgColor2: '#133154',
-  bgImgSrc: null, vignette: 0.4, layers: [], selectedId: null
+  bgImgSrc: null, vignette: 0.4, filter: 'none', filterAmt: 100, layers: [], selectedId: null
 };
 let bgImgObj = null;
 let historyStack = [], redoStack = [];
 let currentToolTab = 'edit';
-let currentEditSub = 'basic';
+let currentEditSub = 'styles';
+let currentFxSub = 'glows';
 let uploadTarget = 'layer';
-let copiedStyle = null;
+let snapX = false, snapY = false;
 let savedIds = JSON.parse(localStorage.getItem('qso_saved_tpls') || '[]');
 let activeCategory = 'All';
 
-const GLOW_PRESETS = [
-  { name: 'Gold', color: '#E5C158' },
-  { name: 'White Noor', color: '#FFFFFF' },
-  { name: 'Cyan Neon', color: '#00F0FF' },
-  { name: 'Pink Neon', color: '#FF2E93' },
-  { name: 'Emerald', color: '#10B981' },
-  { name: 'Fire Red', color: '#FF3B30' },
-  { name: 'Purple', color: '#A855F7' }
+/* CAPCUT-STYLE VISUAL TEXT PRESETS (Aa CARDS) */
+const TEXT_STYLES = [
+  { id: 'none', name: 'None', css: 'color:#FFF;', apply: { color: '#FFFFFF', metallic: false, depth3d: 0, strokeW: 0, glow: 0, shadowBlur: 0, bgBox: false } },
+  { id: 'royal-gold', name: 'Royal 3D', css: 'color:#F3D97A;text-shadow:0 3px 0 #5C4308,0 0 12px #E5C158;', apply: { color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000000', strokeW: 5, glow: 22, glowColor: '#E5C158', bgBox: false } },
+  { id: 'cyan-neon', name: 'Cyan Neon', css: 'color:#E0FFFF;text-shadow:0 0 10px #00E5FF,0 0 20px #00E5FF;', apply: { color: '#E0FFFF', metallic: false, depth3d: 0, stroke: '#0088AA', strokeW: 3, glow: 34, glowColor: '#00E5FF', bgBox: false } },
+  { id: 'pink-cyber', name: 'Pink Glow', css: 'color:#FFE4F2;text-shadow:0 0 12px #FF2E93,0 0 22px #FF2E93;', apply: { color: '#FFE4F2', metallic: false, depth3d: 0, stroke: '#99004D', strokeW: 3, glow: 34, glowColor: '#FF2E93', bgBox: false } },
+  { id: 'fire-red', name: '3D Fire', css: 'color:#FF4D4D;text-shadow:0 3px 0 #660000,0 0 12px #FF3B30;', apply: { color: '#FF4D4D', metallic: false, depth3d: 7, stroke: '#000000', strokeW: 5, glow: 20, glowColor: '#FF3B30', bgBox: false } },
+  { id: 'yt-yellow', name: 'YT Punch', css: 'color:#FFE600;-webkit-text-stroke:1px #000;text-shadow:0 3px 0 #000;', apply: { color: '#FFE600', metallic: false, depth3d: 5, stroke: '#000000', strokeW: 7, glow: 8, glowColor: '#000000', bgBox: false } },
+  { id: 'emerald-3d', name: 'Emerald 3D', css: 'color:#34D399;text-shadow:0 3px 0 #064E3B,0 0 12px #10B981;', apply: { color: '#34D399', metallic: false, depth3d: 6, stroke: '#022C22', strokeW: 4, glow: 22, glowColor: '#10B981', bgBox: false } },
+  { id: 'white-noor', name: 'White Noor', css: 'color:#FFFFFF;text-shadow:0 0 14px #FFFFFF,0 0 24px #CBD5E1;', apply: { color: '#FFFFFF', metallic: false, depth3d: 0, stroke: '#000000', strokeW: 2, glow: 36, glowColor: '#FFFFFF', bgBox: false } },
+  { id: 'gold-badge', name: 'Gold Tag', css: 'color:#08080B;background:#E5C158;padding:2px 8px;border-radius:6px;', apply: { color: '#08080B', metallic: false, depth3d: 0, strokeW: 0, glow: 0, bgBox: true, bgBoxColor: '#E5C158' } },
+  { id: 'red-badge', name: 'Live Tag', css: 'color:#FFFFFF;background:#EF4444;padding:2px 8px;border-radius:6px;', apply: { color: '#FFFFFF', metallic: false, depth3d: 0, strokeW: 0, glow: 0, bgBox: true, bgBoxColor: '#EF4444' } },
+  { id: 'blue-3d', name: 'Royal Blue', css: 'color:#60A5FA;text-shadow:0 3px 0 #1E3A8A,0 0 12px #3B82F6;', apply: { color: '#60A5FA', metallic: false, depth3d: 6, stroke: '#0B192C', strokeW: 4, glow: 22, glowColor: '#3B82F6', bgBox: false } },
+  { id: 'purple-fx', name: 'Violet FX', css: 'color:#E9D5FF;text-shadow:0 3px 0 #4C1D95,0 0 14px #A855F7;', apply: { color: '#E9D5FF', metallic: false, depth3d: 5, stroke: '#2E1065', strokeW: 4, glow: 28, glowColor: '#A855F7', bgBox: false } }
+];
+
+/* CAPCUT-STYLE VISUAL FX CARDS (GLOW ORBS + CANVAS COLOR FILTERS) */
+const GLOW_FX_CARDS = [
+  { id: 'gold-aura', name: 'Gold Aura', color: '#E5C158', bg: 'radial-gradient(circle,#E5C158 0%,#0B0B0E 72%)' },
+  { id: 'white-noor', name: 'White Noor', color: '#FFFFFF', bg: 'radial-gradient(circle,#FFFFFF 0%,#0B0B0E 72%)' },
+  { id: 'cyan-beam', name: 'Cyan Beam', color: '#00E5FF', bg: 'radial-gradient(circle,#00E5FF 0%,#0B0B0E 72%)' },
+  { id: 'pink-aura', name: 'Pink Neon', color: '#FF2E93', bg: 'radial-gradient(circle,#FF2E93 0%,#0B0B0E 72%)' },
+  { id: 'emerald', name: 'Emerald', color: '#10B981', bg: 'radial-gradient(circle,#10B981 0%,#0B0B0E 72%)' },
+  { id: 'fire-glow', name: 'Fire Glow', color: '#FF4500', bg: 'radial-gradient(circle,#FF4500 0%,#0B0B0E 72%)' },
+  { id: 'royal-blue', name: 'Blue Aura', color: '#3B82F6', bg: 'radial-gradient(circle,#3B82F6 0%,#0B0B0E 72%)' },
+  { id: 'violet', name: 'Violet FX', color: '#A855F7', bg: 'radial-gradient(circle,#A855F7 0%,#0B0B0E 72%)' }
+];
+
+const COLOR_FILTERS = [
+  { id: 'none', name: 'None', css: 'background:#1C1C24;', filter: 'none' },
+  { id: 'hdr', name: 'HDR Punch', css: 'background:linear-gradient(135deg,#F59E0B,#1E3A8A);filter:contrast(1.3) saturate(1.35);', filter: 'contrast(1.22) saturate(1.28)' },
+  { id: 'warm-gold', name: 'Warm Gold', css: 'background:linear-gradient(135deg,#D4AF37,#451A03);', filter: 'sepia(0.28) saturate(1.35) contrast(1.1)' },
+  { id: 'cinema', name: 'Cinema', css: 'background:linear-gradient(135deg,#0F766E,#1E1B4B);', filter: 'contrast(1.18) brightness(0.94) saturate(1.12)' },
+  { id: 'cool-night', name: 'Cool Night', css: 'background:linear-gradient(135deg,#0284C7,#09090B);', filter: 'hue-rotate(15deg) saturate(1.2) contrast(1.12)' },
+  { id: 'vintage', name: 'Vintage', css: 'background:linear-gradient(135deg,#92400E,#292524);', filter: 'sepia(0.55) contrast(1.08)' },
+  { id: 'vivid', name: 'Vivid Pop', css: 'background:linear-gradient(135deg,#EC4899,#3B82F6);', filter: 'saturate(1.55) contrast(1.12)' },
+  { id: 'bw', name: 'Noir B&W', css: 'background:linear-gradient(135deg,#E5E7EB,#111827);', filter: 'grayscale(1) contrast(1.28)' }
 ];
 
 const BG_PRESETS = [
   ['#071526', '#133154'], ['#09090C', '#1F1F2B'], ['#062018', '#0F4C3A'],
-  ['#2A0845', '#6441A5'], ['#3A0D12', '#8B1E24'], ['#1B1404', '#4A360A']
+  ['#2A0845', '#6441A5'], ['#3A0D12', '#8B1E24'], ['#1B1404', '#4A360A'],
+  ['#0C4A6E', '#082F49'], ['#31102F', '#701A75']
 ];
 
 const TEMPLATES = [
@@ -372,8 +485,8 @@ const TEMPLATES = [
     bg1: '#061322', bg2: '#153459', previewBg: 'linear-gradient(135deg,#061322,#153459)',
     layers: [
       { id: 1, type: 'glow', name: 'Golden Aura', x: 640, y: 360, size: 420, color: '#D4AF37', opacity: 0.42, rotation: 0, visible: true, locked: false },
-      { id: 2, type: 'text', name: 'Main Title', text: 'MUSTAFA JAAN-E-REHMAT', x: 640, y: 300, size: 78, color: '#F3D97A', metallic: true, depth3d: 5, stroke: '#000000', strokeW: 6, glow: 22, glowColor: '#D4AF37', shadowBlur: 12, shadowY: 8, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 3, type: 'text', name: 'Subtitle', text: 'NEW NAAT SHARIF 2026 • OFFICIAL VIDEO', x: 640, y: 410, size: 32, color: '#FFFFFF', metallic: false, depth3d: 0, stroke: '#000000', strokeW: 3, glow: 12, glowColor: '#00F0FF', shadowBlur: 6, shadowY: 4, letterSpacing: 2, font: 'sans-serif', rotation: 0, opacity: 0.95, visible: true, locked: false }
+      { id: 2, type: 'text', name: 'Main Title', text: 'MUSTAFA JAAN-E-REHMAT', x: 640, y: 300, size: 78, color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000000', strokeW: 6, glow: 22, glowColor: '#D4AF37', shadowBlur: 12, shadowY: 8, letterSpacing: 1, bgBox: false, bgBoxColor: '#E5C158', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
+      { id: 3, type: 'text', name: 'Subtitle', text: 'NEW NAAT SHARIF 2026 • OFFICIAL VIDEO', x: 640, y: 415, size: 32, color: '#FFFFFF', metallic: false, depth3d: 0, stroke: '#000000', strokeW: 3, glow: 14, glowColor: '#00E5FF', shadowBlur: 6, shadowY: 4, letterSpacing: 2, bgBox: false, bgBoxColor: '#E5C158', font: 'sans-serif', rotation: 0, opacity: 0.95, visible: true, locked: false }
     ]
   },
   {
@@ -382,8 +495,8 @@ const TEMPLATES = [
     layers: [
       { id: 1, type: 'glow', name: 'Center Glow', x: 540, y: 500, size: 380, color: '#D4AF37', opacity: 0.35, rotation: 0, visible: true, locked: false },
       { id: 2, type: 'shape', shape: 'ring', name: 'Gold Ring', x: 540, y: 500, w: 620, h: 620, color: '#D4AF37', strokeW: 18, glow: 18, glowColor: '#D4AF37', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 3, type: 'text', name: 'Monogram', text: 'Q1', x: 540, y: 515, size: 250, color: '#F3D97A', metallic: true, depth3d: 8, stroke: '#07111F', strokeW: 8, glow: 24, glowColor: '#D4AF37', shadowBlur: 14, shadowY: 10, letterSpacing: 0, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
-      { id: 4, type: 'text', name: 'Brand Name', text: 'QADRI STUDIO ONE', x: 540, y: 900, size: 54, color: '#F3D97A', metallic: true, depth3d: 3, stroke: '#000000', strokeW: 4, glow: 12, glowColor: '#D4AF37', shadowBlur: 8, shadowY: 4, letterSpacing: 3, font: 'sans-serif', rotation: 0, opacity: 1, visible: true, locked: false }
+      { id: 3, type: 'text', name: 'Monogram', text: 'Q1', x: 540, y: 515, size: 250, color: '#F3D97A', metallic: true, depth3d: 8, stroke: '#07111F', strokeW: 8, glow: 24, glowColor: '#D4AF37', shadowBlur: 14, shadowY: 10, letterSpacing: 0, bgBox: false, bgBoxColor: '#E5C158', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false },
+      { id: 4, type: 'text', name: 'Brand Name', text: 'QADRI STUDIO ONE', x: 540, y: 900, size: 54, color: '#F3D97A', metallic: true, depth3d: 3, stroke: '#000000', strokeW: 4, glow: 12, glowColor: '#D4AF37', shadowBlur: 8, shadowY: 4, letterSpacing: 3, bgBox: false, bgBoxColor: '#E5C158', font: 'sans-serif', rotation: 0, opacity: 1, visible: true, locked: false }
     ]
   },
   {
@@ -391,7 +504,7 @@ const TEMPLATES = [
     bg1: '#050F1C', bg2: '#0E2A47', previewBg: 'linear-gradient(180deg,#050F1C,#0E2A47)',
     layers: [
       { id: 1, type: 'glow', name: 'Top Noor', x: 540, y: 520, size: 460, color: '#FFFFFF', opacity: 0.3, rotation: 0, visible: true, locked: false },
-      { id: 2, type: 'text', name: 'Heading', text: 'YA RASOOL ALLAH', x: 540, y: 860, size: 84, color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000000', strokeW: 6, glow: 28, glowColor: '#D4AF37', shadowBlur: 12, shadowY: 8, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
+      { id: 2, type: 'text', name: 'Heading', text: 'YA RASOOL ALLAH', x: 540, y: 860, size: 84, color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000000', strokeW: 6, glow: 28, glowColor: '#D4AF37', shadowBlur: 12, shadowY: 8, letterSpacing: 1, bgBox: false, bgBoxColor: '#E5C158', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
     ]
   },
   {
@@ -399,7 +512,7 @@ const TEMPLATES = [
     bg1: '#071F17', bg2: '#0E3B2C', previewBg: 'linear-gradient(135deg,#071F17,#0E3B2C)',
     layers: [
       { id: 1, type: 'glow', name: 'Emerald Glow', x: 540, y: 420, size: 420, color: '#D4AF37', opacity: 0.35, rotation: 0, visible: true, locked: false },
-      { id: 2, type: 'text', name: 'Event', text: 'JALSA-E-EID MILAD', x: 540, y: 380, size: 86, color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000', strokeW: 6, glow: 22, glowColor: '#D4AF37', shadowBlur: 10, shadowY: 6, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
+      { id: 2, type: 'text', name: 'Event', text: 'JALSA-E-EID MILAD', x: 540, y: 380, size: 86, color: '#F3D97A', metallic: true, depth3d: 6, stroke: '#000', strokeW: 6, glow: 22, glowColor: '#D4AF37', shadowBlur: 10, shadowY: 6, letterSpacing: 1, bgBox: false, bgBoxColor: '#E5C158', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
     ]
   }
 ];
@@ -408,14 +521,54 @@ function toast(msg) {
   if (window.AndroidStudio && window.AndroidStudio.showToast) window.AndroidStudio.showToast(msg);
 }
 
-/* Color Darkener for True Any-Color 3D Extrusion */
-function darkenHex(hex, factor = 0.45) {
+function drawRoundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+}
+
+function darkenHex(hex, factor = 0.42) {
   let c = (hex || '#FFFFFF').replace('#', '');
   if (c.length === 3) c = c.split('').map(x => x + x).join('');
   const r = Math.max(0, Math.floor(parseInt(c.substr(0, 2), 16) * factor));
   const g = Math.max(0, Math.floor(parseInt(c.substr(2, 2), 16) * factor));
   const b = Math.max(0, Math.floor(parseInt(c.substr(4, 2), 16) * factor));
   return `rgb(${r},${g},${b})`;
+}
+
+/* ALIGHT MOTION PRECISION SLIDER COMPONENT */
+function amSliderHTML(id, label, min, max, step, val, unit, onChangeExpr, defaultVal) {
+  const pct = Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100));
+  const trackBg = `linear-gradient(90deg, #E5C158 ${pct}%, #2B2B36 ${pct}%)`;
+  return `
+    <div class="am-row">
+      <span class="am-label">${label}</span>
+      <div class="am-slider-wrap">
+        <input class="am-range" id="sl-${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"
+          style="--track-bg:${trackBg}"
+          oninput="updateAMTrack(this,'val-${id}','${unit}'); ${onChangeExpr}" />
+      </div>
+      <span class="am-val" id="val-${id}" title="Tap to Reset"
+        onclick="resetAMSlider('sl-${id}','val-${id}',${defaultVal},'${unit}',function(v){${onChangeExpr.replace(/this\.value/g,'v')}})">${val}${unit}</span>
+    </div>
+  `;
+}
+
+function updateAMTrack(el, valId, unit) {
+  const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+  el.style.setProperty('--track-bg', `linear-gradient(90deg, #E5C158 ${pct}%, #2B2B36 ${pct}%)`);
+  const sp = document.getElementById(valId);
+  if (sp) sp.textContent = el.value + unit;
+}
+function resetAMSlider(slId, valId, defVal, unit, fn) {
+  const el = document.getElementById(slId);
+  if (!el) return;
+  el.value = defVal;
+  updateAMTrack(el, valId, unit);
+  fn(defVal);
+  saveHistory();
 }
 
 /* HOME */
@@ -432,7 +585,7 @@ function renderHome() {
         <div style="font-weight:800;font-size:13px;color:#F3D97A;text-shadow:0 2px 8px #000;">${t.name}</div>
         <div style="font-size:10px;color:#CBD5E1;margin-top:4px;">${t.w}×${t.h}</div>
       </div>
-      <div class="tpl-foot"><b>${t.cat}</b><span>Edit</span></div>
+      <div class="tpl-foot"><b>${t.cat}</b><span>USE</span></div>
     </div>
   `).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;font-size:12px;">No saved templates yet.</div>';
 }
@@ -449,12 +602,18 @@ function startLongPress(id) {
 function cancelLongPress() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
 function setCategory(c) { activeCategory = c; renderHome(); }
 
+function startAIToolFromHome() {
+  openBlankEditor(1280, 720);
+  setTimeout(() => triggerAISplit(), 180);
+}
+
 function openBlankEditor(w, h) {
   bgImgObj = null;
   state = {
-    width: w, height: h, bgType: 'gradient', bgColor1: '#071526', bgColor2: '#133154', bgImgSrc: null, vignette: 0.4,
+    width: w, height: h, bgType: 'gradient', bgColor1: '#071526', bgColor2: '#133154',
+    bgImgSrc: null, vignette: 0.4, filter: 'none', filterAmt: 100,
     layers: [
-      { id: Date.now(), type: 'text', name: 'Title', text: 'QADRI STUDIO ONE', x: w/2, y: h/2, size: Math.round(w*0.07), color: '#F3D97A', metallic: true, depth3d: 5, stroke: '#000000', strokeW: 5, glow: 18, glowColor: '#D4AF37', shadowBlur: 10, shadowY: 6, letterSpacing: 1, font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
+      { id: Date.now(), type: 'text', name: 'Title', text: 'QADRI STUDIO ONE', x: w/2, y: h/2, size: Math.round(w*0.07), color: '#F3D97A', metallic: true, depth3d: 5, stroke: '#000000', strokeW: 5, glow: 20, glowColor: '#E5C158', shadowBlur: 10, shadowY: 6, letterSpacing: 1, bgBox: false, bgBoxColor: '#E5C158', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false }
     ],
     selectedId: null
   };
@@ -466,7 +625,8 @@ function loadTemplate(id) {
   const t = TEMPLATES.find(x => x.id === id); if (!t) return;
   bgImgObj = null;
   state = {
-    width: t.w, height: t.h, bgType: 'gradient', bgColor1: t.bg1, bgColor2: t.bg2, bgImgSrc: null, vignette: 0.45,
+    width: t.w, height: t.h, bgType: 'gradient', bgColor1: t.bg1, bgColor2: t.bg2,
+    bgImgSrc: null, vignette: 0.45, filter: 'none', filterAmt: 100,
     layers: JSON.parse(JSON.stringify(t.layers)),
     selectedId: t.layers[t.layers.length - 1]?.id || null
   };
@@ -481,13 +641,15 @@ function launchEditor() {
   document.getElementById('canvasSizeLabel').textContent = `${state.width}×${state.height}`;
   canvas.width = state.width; canvas.height = state.height;
   setToolTab('edit');
-  renderCanvas();
+  renderAll();
 }
 function goHome() {
   document.getElementById('editorScreen').classList.remove('active');
   document.getElementById('homeScreen').classList.add('active');
   renderHome();
 }
+
+function renderAll() { renderCanvas(); renderTrackStack(); renderDrawer(); }
 
 /* HISTORY */
 function saveHistory() {
@@ -498,33 +660,38 @@ function undo() { if (historyStack.length <= 1) return; redoStack.push(historySt
 function redo() { if (!redoStack.length) return; const s = redoStack.pop(); historyStack.push(s); restoreSnap(s); }
 function restoreSnap(snap) {
   state = JSON.parse(snap);
+  if (state.bgImgSrc) { const b = new Image(); b.onload = () => { bgImgObj = b; renderCanvas(); }; b.src = state.bgImgSrc; } else { bgImgObj = null; }
   state.layers.forEach(l => {
     if (l.type === 'image' && l.src) { const img = new Image(); img.onload = () => { l._imgObj = img; renderCanvas(); }; img.src = l.src; }
   });
-  renderCanvas(); renderInspector();
+  renderAll();
 }
 
-/* MEASURE LAYER BOUNDING BOX */
+/* BOUNDING BOX */
 function getLayerBox(l) {
   if (l.type === 'text') {
     ctx.save();
     ctx.font = `900 ${l.size || 64}px ${l.font || 'Georgia'}, serif`;
     const m = ctx.measureText(l.text || ' ');
     ctx.restore();
-    const w = Math.max(80, m.width + (l.text?.length || 1) * (l.letterSpacing || 0) + 34);
-    const h = Math.max(50, (l.size || 64) * 1.35);
+    const pad = l.bgBox ? 48 : 30;
+    const w = Math.max(90, m.width + (l.text?.length || 1) * (l.letterSpacing || 0) + pad);
+    const h = Math.max(54, (l.size || 64) * 1.38);
     return { w, h };
   }
   if (l.type === 'image' || l.type === 'shape') return { w: l.w || 300, h: l.h || 300 };
-  if (l.type === 'glow') return { w: (l.size || 300) * 1.4, h: (l.size || 300) * 1.4 };
+  if (l.type === 'glow') return { w: (l.size || 300) * 1.35, h: (l.size || 300) * 1.35 };
   return { w: 200, h: 200 };
 }
 
-/* RENDER CANVAS */
+/* CANVAS RENDERER */
 function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHandles = false) {
   const w = state.width * scale, h = state.height * scale;
   targetCtx.save();
   targetCtx.clearRect(0, 0, w, h);
+
+  const flt = COLOR_FILTERS.find(f => f.id === state.filter);
+  targetCtx.filter = (flt && flt.filter !== 'none') ? flt.filter : 'none';
 
   if (!transparentBg) {
     if (state.bgType === 'image' && bgImgObj) {
@@ -555,25 +722,31 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHan
     if (l.type === 'glow') {
       const r = (l.size || 300) * scale;
       const g = targetCtx.createRadialGradient(0, 0, 0, 0, 0, r);
-      g.addColorStop(0, l.color || '#D4AF37'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      g.addColorStop(0, l.color || '#E5C158'); g.addColorStop(1, 'rgba(0,0,0,0)');
       targetCtx.fillStyle = g; targetCtx.beginPath(); targetCtx.arc(0, 0, r, 0, Math.PI * 2); targetCtx.fill();
     } else if (l.type === 'shape') {
       const sw = (l.w || 300) * scale, sh = (l.h || 300) * scale;
       if (l.glow > 0) { targetCtx.shadowColor = l.glowColor || l.color; targetCtx.shadowBlur = l.glow * scale; }
-      if (l.shape === 'ring') {
-        targetCtx.strokeStyle = l.color || '#D4AF37'; targetCtx.lineWidth = (l.strokeW || 14) * scale;
+      if (l.shape === 'ring' || l.shape === 'double-ring') {
+        targetCtx.strokeStyle = l.color || '#E5C158'; targetCtx.lineWidth = (l.strokeW || 14) * scale;
         targetCtx.beginPath(); targetCtx.arc(0, 0, Math.min(sw, sh)/2, 0, Math.PI * 2); targetCtx.stroke();
+        if (l.shape === 'double-ring') {
+          targetCtx.lineWidth = Math.max(4, (l.strokeW || 14) * 0.45) * scale;
+          targetCtx.beginPath(); targetCtx.arc(0, 0, Math.min(sw, sh)*0.41, 0, Math.PI * 2); targetCtx.stroke();
+        }
       } else if (l.shape === 'box') {
-        targetCtx.fillStyle = l.color || '#D4AF37';
-        const rad = 24 * scale;
-        targetCtx.beginPath(); targetCtx.roundRect(-sw/2, -sh/2, sw, sh, rad); targetCtx.fill();
+        targetCtx.fillStyle = l.color || '#E5C158';
+        drawRoundRect(targetCtx, -sw/2, -sh/2, sw, sh, 22 * scale); targetCtx.fill();
+      } else if (l.shape === 'frame') {
+        targetCtx.strokeStyle = l.color || '#E5C158'; targetCtx.lineWidth = (l.strokeW || 12) * scale;
+        drawRoundRect(targetCtx, -sw/2, -sh/2, sw, sh, 20 * scale); targetCtx.stroke();
       } else if (l.shape === 'line') {
-        targetCtx.fillStyle = l.color || '#D4AF37';
+        targetCtx.fillStyle = l.color || '#E5C158';
         targetCtx.fillRect(-sw/2, -sh/2, sw, sh);
       }
     } else if (l.type === 'image' && l._imgObj) {
       const iw = (l.w || 400) * scale, ih = (l.h || 400) * scale;
-      if (l.glow > 0) { targetCtx.shadowColor = l.glowColor || '#D4AF37'; targetCtx.shadowBlur = l.glow * scale; }
+      if (l.glow > 0) { targetCtx.shadowColor = l.glowColor || '#E5C158'; targetCtx.shadowBlur = l.glow * scale; }
       targetCtx.drawImage(l._imgObj, -iw/2, -ih/2, iw, ih);
     } else if (l.type === 'text') {
       const fSize = (l.size || 64) * scale;
@@ -581,19 +754,27 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHan
       targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'middle';
       if ('letterSpacing' in targetCtx) targetCtx.letterSpacing = `${(l.letterSpacing || 0) * scale}px`;
 
-      // True Any-Color 3D Extrusion (Stays in user's chosen color!)
+      // Optional CapCut Background Pill Box
+      if (l.bgBox) {
+        const m = targetCtx.measureText(l.text || ' ');
+        const bw = m.width + (l.text?.length || 1) * (l.letterSpacing || 0) * scale + 44 * scale;
+        const bh = fSize * 1.42;
+        targetCtx.fillStyle = l.bgBoxColor || '#E5C158';
+        drawRoundRect(targetCtx, -bw/2, -bh/2, bw, bh, 16 * scale);
+        targetCtx.fill();
+      }
+
+      // True Any-Color 3D Extrusion
       const depth = l.depth3d || 0;
       if (depth > 0) {
         targetCtx.fillStyle = l.metallic ? '#5C4308' : darkenHex(l.color || '#FFFFFF', 0.42);
-        for (let d = depth; d >= 1; d--) {
-          targetCtx.fillText(l.text, d * 1.1 * scale, d * 1.5 * scale);
-        }
+        for (let d = depth; d >= 1; d--) targetCtx.fillText(l.text, d * 1.1 * scale, d * 1.5 * scale);
       }
 
       // Drop Shadow
       if ((l.shadowBlur || 0) > 0) {
         targetCtx.save();
-        targetCtx.shadowColor = 'rgba(0,0,0,0.75)';
+        targetCtx.shadowColor = 'rgba(0,0,0,0.78)';
         targetCtx.shadowBlur = (l.shadowBlur || 0) * scale;
         targetCtx.shadowOffsetY = (l.shadowY || 0) * scale;
         targetCtx.fillStyle = 'rgba(0,0,0,0.01)';
@@ -601,24 +782,22 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHan
         targetCtx.restore();
       }
 
-      // Multi-Color Outer Glow
+      // Multi-Color Glow
       if ((l.glow || 0) > 0) {
-        targetCtx.shadowColor = l.glowColor || l.color || '#D4AF37';
+        targetCtx.shadowColor = l.glowColor || l.color || '#E5C158';
         targetCtx.shadowBlur = l.glow * scale;
       }
 
       // Stroke
       if ((l.strokeW || 0) > 0) {
-        targetCtx.lineWidth = l.strokeW * scale;
-        targetCtx.strokeStyle = l.stroke || '#000000';
-        targetCtx.lineJoin = 'round';
-        targetCtx.strokeText(l.text, 0, 0);
+        targetCtx.lineWidth = l.strokeW * scale; targetCtx.strokeStyle = l.stroke || '#000000';
+        targetCtx.lineJoin = 'round'; targetCtx.strokeText(l.text, 0, 0);
       }
 
-      // Fill: Metallic Gold OR User's Exact Color
+      // Fill
       if (l.metallic) {
         const tg = targetCtx.createLinearGradient(0, -fSize/2, 0, fSize/2);
-        tg.addColorStop(0, '#FFF5C4'); tg.addColorStop(0.45, '#E5C158');
+        tg.addColorStop(0, '#FFF6C8'); tg.addColorStop(0.45, '#E5C158');
         tg.addColorStop(0.75, '#B8860B'); tg.addColorStop(1, '#F3D97A');
         targetCtx.fillStyle = tg;
       } else {
@@ -629,7 +808,21 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHan
     targetCtx.restore();
   });
 
-  // CapCut-Style Interactive Bounding Box with Resize & Rotate Handles
+  targetCtx.filter = 'none';
+
+  // Magnetic Center Snap Guidelines
+  if (targetCtx === ctx && !hideHandles) {
+    if (snapX) {
+      targetCtx.strokeStyle = 'rgba(0,229,255,0.75)'; targetCtx.lineWidth = 2;
+      targetCtx.beginPath(); targetCtx.moveTo(w/2, 0); targetCtx.lineTo(w/2, h); targetCtx.stroke();
+    }
+    if (snapY) {
+      targetCtx.strokeStyle = 'rgba(0,229,255,0.75)'; targetCtx.lineWidth = 2;
+      targetCtx.beginPath(); targetCtx.moveTo(0, h/2); targetCtx.lineTo(w, h/2); targetCtx.stroke();
+    }
+  }
+
+  // Interactive Bounding Box
   if (targetCtx === ctx && !hideHandles && state.selectedId) {
     const sel = getSelected();
     if (sel && sel.visible) {
@@ -640,20 +833,19 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHan
       targetCtx.translate(sel.x, sel.y);
       targetCtx.rotate((sel.rotation || 0) * Math.PI / 180);
 
-      // Dashed Border
-      targetCtx.strokeStyle = '#E5C158';
-      targetCtx.lineWidth = Math.max(2, state.width * 0.0025);
+      targetCtx.strokeStyle = '#FFFFFF';
+      targetCtx.lineWidth = Math.max(2, state.width * 0.0022);
       targetCtx.setLineDash([10, 6]);
       targetCtx.strokeRect(-hw, -hh, box.w, box.h);
       targetCtx.setLineDash([]);
 
-      // Bottom-Right Resize Handle (Gold Circle)
+      // Resize (Bottom-Right Gold)
       targetCtx.fillStyle = '#E5C158';
       targetCtx.beginPath(); targetCtx.arc(hw, hh, hs, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.strokeStyle = '#09090C'; targetCtx.lineWidth = 3;
+      targetCtx.strokeStyle = '#08080B'; targetCtx.lineWidth = 3;
       targetCtx.beginPath(); targetCtx.moveTo(hw - hs*0.4, hh - hs*0.4); targetCtx.lineTo(hw + hs*0.4, hh + hs*0.4); targetCtx.stroke();
 
-      // Top-Right Delete Handle (Red Circle)
+      // Delete (Top-Right Red)
       targetCtx.fillStyle = '#EF4444';
       targetCtx.beginPath(); targetCtx.arc(hw, -hh, hs, 0, Math.PI * 2); targetCtx.fill();
       targetCtx.strokeStyle = '#FFF'; targetCtx.lineWidth = 3;
@@ -662,10 +854,10 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHan
       targetCtx.moveTo(hw + hs*0.35, -hh - hs*0.35); targetCtx.lineTo(hw - hs*0.35, -hh + hs*0.35);
       targetCtx.stroke();
 
-      // Bottom-Left Rotate Handle (White Circle)
+      // Rotate (Bottom-Left White)
       targetCtx.fillStyle = '#FFFFFF';
       targetCtx.beginPath(); targetCtx.arc(-hw, hh, hs, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.strokeStyle = '#09090C'; targetCtx.lineWidth = 3;
+      targetCtx.strokeStyle = '#08080B'; targetCtx.lineWidth = 3;
       targetCtx.beginPath(); targetCtx.arc(-hw, hh, hs*0.42, 0.4, Math.PI * 1.65); targetCtx.stroke();
 
       targetCtx.restore();
@@ -676,74 +868,88 @@ function renderCanvas(targetCtx = ctx, scale = 1, transparentBg = false, hideHan
 
 function getSelected() { return state.layers.find(l => l.id === state.selectedId); }
 
-/* ON-CANVAS INTERACTION: TAP TO SELECT, DRAG, RESIZE, ROTATE, DELETE */
-let dragMode = null; // 'move' | 'resize' | 'rotate'
-let startPt = { x: 0, y: 0 }, origState = {};
+/* STACKED MULTI-LAYER TRACK BAR */
+function renderTrackStack() {
+  const wrap = document.getElementById('trackStack');
+  const rows = state.layers.slice().reverse().map(l => {
+    const tag = l.type === 'text' ? 'T' : l.type === 'image' ? 'IMG' : l.type === 'glow' ? 'FX' : 'SHP';
+    return `
+      <div class="track-bar type-${l.type} ${l.id===state.selectedId?'selected':''}" onclick="selectLayer(${l.id})">
+        <span class="track-tag">${tag}</span>
+        <span class="track-name">${l.name || l.text || 'Layer'}</span>
+        <button class="track-act" onclick="event.stopPropagation();moveLayer(${l.id},1)" title="Up">▲</button>
+        <button class="track-act" onclick="event.stopPropagation();moveLayer(${l.id},-1)" title="Down">▼</button>
+        <button class="track-act" onclick="event.stopPropagation();toggleVis(${l.id})">${l.visible?'●':'○'}</button>
+        <button class="track-act" onclick="event.stopPropagation();dupLayer(${l.id})">⧉</button>
+        <button class="track-act" style="color:#FCA5A5;" onclick="event.stopPropagation();delLayer(${l.id})">✕</button>
+      </div>
+    `;
+  }).join('');
 
-function getCanvasPoint(e) {
-  const rect = canvas.getBoundingClientRect();
-  return {
-    x: (e.clientX - rect.left) * (canvas.width / rect.width),
-    y: (e.clientY - rect.top) * (canvas.height / rect.height)
-  };
+  const bgRow = `
+    <div class="track-bar type-bg ${!state.selectedId && currentToolTab==='bg'?'selected':''}" onclick="state.selectedId=null;setToolTab('bg');renderCanvas();renderTrackStack();">
+      <span class="track-tag">BG</span>
+      <span class="track-name">Canvas Background (${state.bgType === 'image' ? 'Photo' : 'Gradient'})</span>
+    </div>
+  `;
+  wrap.innerHTML = rows + bgRow;
 }
 
+function selectLayer(id) {
+  state.selectedId = id;
+  if (currentToolTab === 'bg') currentToolTab = 'edit';
+  renderAll();
+}
+function moveLayer(id, dir) {
+  const idx = state.layers.findIndex(x => x.id === id);
+  const newIdx = idx + dir;
+  if (idx < 0 || newIdx < 0 || newIdx >= state.layers.length) return;
+  const [item] = state.layers.splice(idx, 1);
+  state.layers.splice(newIdx, 0, item);
+  saveHistory(); renderAll();
+}
+
+/* CANVAS TOUCH INTERACTION */
+let dragMode = null, startPt = { x: 0, y: 0 }, origState = {};
+function getCanvasPoint(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: (e.clientX - rect.left) * (canvas.width / rect.width), y: (e.clientY - rect.top) * (canvas.height / rect.height) };
+}
 function toLocal(pt, l) {
-  const dx = pt.x - l.x, dy = pt.y - l.y;
-  const rad = -(l.rotation || 0) * Math.PI / 180;
+  const dx = pt.x - l.x, dy = pt.y - l.y, rad = -(l.rotation || 0) * Math.PI / 180;
   return { x: dx * Math.cos(rad) - dy * Math.sin(rad), y: dx * Math.sin(rad) + dy * Math.cos(rad) };
 }
 
 canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId);
-  const pt = getCanvasPoint(e);
-  const sel = getSelected();
+  const pt = getCanvasPoint(e), sel = getSelected();
   const hitR = Math.max(36, state.width * 0.045);
 
   if (sel && sel.visible && !sel.locked) {
-    const box = getLayerBox(sel);
-    const hw = box.w / 2, hh = box.h / 2;
-    const lp = toLocal(pt, sel);
-
-    // Delete handle (Top-Right)
-    if (Math.hypot(lp.x - hw, lp.y + hh) < hitR) {
-      delLayer(sel.id); return;
-    }
-    // Resize handle (Bottom-Right)
+    const box = getLayerBox(sel), hw = box.w / 2, hh = box.h / 2, lp = toLocal(pt, sel);
+    if (Math.hypot(lp.x - hw, lp.y + hh) < hitR) { delLayer(sel.id); return; }
     if (Math.hypot(lp.x - hw, lp.y - hh) < hitR) {
       dragMode = 'resize'; startPt = pt;
-      origState = { size: sel.size, w: sel.w, h: sel.h, dist: Math.hypot(pt.x - sel.x, pt.y - sel.y) };
-      return;
+      origState = { size: sel.size, w: sel.w, h: sel.h, dist: Math.hypot(pt.x - sel.x, pt.y - sel.y) }; return;
     }
-    // Rotate handle (Bottom-Left)
     if (Math.hypot(lp.x + hw, lp.y - hh) < hitR) {
       dragMode = 'rotate'; startPt = pt;
-      origState = { rot: sel.rotation || 0, angle: Math.atan2(pt.y - sel.y, pt.x - sel.x) };
-      return;
+      origState = { rot: sel.rotation || 0, angle: Math.atan2(pt.y - sel.y, pt.x - sel.x) }; return;
     }
   }
 
-  // Hit-test all layers from top to bottom to select directly on canvas
   let hit = null;
   for (let i = state.layers.length - 1; i >= 0; i--) {
-    const l = state.layers[i];
-    if (!l.visible) continue;
-    const box = getLayerBox(l);
-    const lp = toLocal(pt, l);
-    if (Math.abs(lp.x) <= box.w / 2 + 16 && Math.abs(lp.y) <= box.h / 2 + 16) {
-      hit = l; break;
-    }
+    const l = state.layers[i]; if (!l.visible) continue;
+    const box = getLayerBox(l), lp = toLocal(pt, l);
+    if (Math.abs(lp.x) <= box.w / 2 + 16 && Math.abs(lp.y) <= box.h / 2 + 16) { hit = l; break; }
   }
-
   if (hit) {
     state.selectedId = hit.id;
-    if (!hit.locked) {
-      dragMode = 'move'; startPt = pt; origState = { x: hit.x, y: hit.y };
-    }
-    renderCanvas(); renderInspector();
+    if (!hit.locked) { dragMode = 'move'; startPt = pt; origState = { x: hit.x, y: hit.y }; }
+    renderAll();
   } else {
-    state.selectedId = null;
-    renderCanvas(); renderInspector();
+    state.selectedId = null; renderAll();
   }
 });
 
@@ -751,68 +957,62 @@ canvas.addEventListener('pointermove', e => {
   if (!dragMode) return;
   const sel = getSelected(); if (!sel || sel.locked) return;
   const pt = getCanvasPoint(e);
+  snapX = false; snapY = false;
 
   if (dragMode === 'move') {
     sel.x = Math.round(origState.x + (pt.x - startPt.x));
     sel.y = Math.round(origState.y + (pt.y - startPt.y));
-    if (Math.abs(sel.x - state.width/2) < 16) sel.x = state.width/2;
-    if (Math.abs(sel.y - state.height/2) < 16) sel.y = state.height/2;
+    if (Math.abs(sel.x - state.width/2) < 18) { sel.x = state.width/2; snapX = true; }
+    if (Math.abs(sel.y - state.height/2) < 18) { sel.y = state.height/2; snapY = true; }
   } else if (dragMode === 'resize') {
-    const newDist = Math.max(20, Math.hypot(pt.x - sel.x, pt.y - sel.y));
-    const ratio = newDist / Math.max(20, origState.dist);
-    if (sel.type === 'text' || sel.type === 'glow') {
-      sel.size = Math.max(18, Math.min(450, Math.round(origState.size * ratio)));
-    } else {
-      sel.w = Math.max(40, Math.round(origState.w * ratio));
-      sel.h = Math.max(40, Math.round(origState.h * ratio));
-    }
+    const ratio = Math.max(20, Math.hypot(pt.x - sel.x, pt.y - sel.y)) / Math.max(20, origState.dist);
+    if (sel.type === 'text' || sel.type === 'glow') sel.size = Math.max(18, Math.min(450, Math.round(origState.size * ratio)));
+    else { sel.w = Math.max(40, Math.round(origState.w * ratio)); sel.h = Math.max(40, Math.round(origState.h * ratio)); }
   } else if (dragMode === 'rotate') {
-    const ang = Math.atan2(pt.y - sel.y, pt.x - sel.x);
-    sel.rotation = Math.round(origState.rot + (ang - origState.angle) * 180 / Math.PI);
+    sel.rotation = Math.round(origState.rot + (Math.atan2(pt.y - sel.y, pt.x - sel.x) - origState.angle) * 180 / Math.PI);
   }
   renderCanvas();
 });
 
 window.addEventListener('pointerup', () => {
-  if (dragMode) { dragMode = null; saveHistory(); renderInspector(); }
+  if (dragMode) { dragMode = null; snapX = false; snapY = false; saveHistory(); renderAll(); }
 });
 
-/* FULL-SCREEN REAL PREVIEW */
+/* FULLSCREEN PREVIEW */
 function openFullPreview() {
-  const tmp = document.createElement('canvas');
-  tmp.width = state.width; tmp.height = state.height;
+  const tmp = document.createElement('canvas'); tmp.width = state.width; tmp.height = state.height;
   renderCanvas(tmp.getContext('2d'), 1, false, true);
   document.getElementById('previewImg').src = tmp.toDataURL('image/png');
   document.getElementById('previewOverlay').classList.add('open');
 }
-function closeFullPreview() {
-  document.getElementById('previewOverlay').classList.remove('open');
-}
+function closeFullPreview() { document.getElementById('previewOverlay').classList.remove('open'); }
 
 /* ADD LAYERS */
 function addTextLayer() {
   const l = {
     id: Date.now(), type: 'text', name: 'New Text', text: 'NEW TEXT',
     x: state.width/2, y: state.height/2, size: Math.round(state.width * 0.075),
-    color: '#FFFFFF', metallic: false, depth3d: 0, stroke: '#000000', strokeW: 4,
-    glow: 16, glowColor: '#00F0FF', shadowBlur: 8, shadowY: 4, letterSpacing: 1,
-    font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false
+    color: '#F3D97A', metallic: true, depth3d: 5, stroke: '#000000', strokeW: 5,
+    glow: 20, glowColor: '#E5C158', shadowBlur: 10, shadowY: 6, letterSpacing: 1,
+    bgBox: false, bgBoxColor: '#E5C158', font: 'Georgia', rotation: 0, opacity: 1, visible: true, locked: false
   };
   state.layers.push(l); state.selectedId = l.id; saveHistory();
-  setToolTab('edit'); renderCanvas();
+  currentToolTab = 'edit'; currentEditSub = 'styles';
+  setToolTab('edit'); renderAll();
 }
-function addGlowLayer(color) {
-  const l = { id: Date.now(), type: 'glow', name: 'Glow Orb', x: state.width/2, y: state.height/2, size: 360, color, opacity: 0.45, rotation: 0, visible: true, locked: false };
-  state.layers.push(l); state.selectedId = l.id; saveHistory(); renderCanvas(); renderInspector();
+function addGlowLayer(color, name) {
+  const l = { id: Date.now(), type: 'glow', name: name || 'Glow FX', x: state.width/2, y: state.height/2, size: 380, color, opacity: 0.48, rotation: 0, visible: true, locked: false };
+  state.layers.push(l); state.selectedId = l.id; saveHistory(); renderAll();
 }
-function addShape(shape) {
+function addShape(shape, name) {
   const l = {
-    id: Date.now(), type: 'shape', shape, name: shape === 'ring' ? 'Gold Ring' : shape === 'box' ? 'Badge Box' : 'Divider Line',
+    id: Date.now(), type: 'shape', shape, name,
     x: state.width/2, y: state.height/2,
-    w: shape === 'line' ? 520 : 340, h: shape === 'line' ? 8 : (shape === 'box' ? 120 : 340),
-    color: '#E5C158', strokeW: 16, glow: 14, glowColor: '#E5C158', rotation: 0, opacity: 1, visible: true, locked: false
+    w: shape === 'line' ? 540 : (shape === 'frame' ? state.width*0.86 : 340),
+    h: shape === 'line' ? 8 : (shape === 'box' ? 120 : (shape === 'frame' ? state.height*0.82 : 340)),
+    color: '#E5C158', strokeW: 14, glow: 16, glowColor: '#E5C158', rotation: 0, opacity: 1, visible: true, locked: false
   };
-  state.layers.push(l); state.selectedId = l.id; saveHistory(); setToolTab('edit'); renderCanvas();
+  state.layers.push(l); state.selectedId = l.id; saveHistory(); setToolTab('edit'); renderAll();
 }
 
 function triggerImageUpload(target) { uploadTarget = target; document.getElementById('imgFileInput').click(); }
@@ -824,7 +1024,7 @@ function handleImageUpload(e) {
     img.onload = () => {
       if (uploadTarget === 'bg') {
         bgImgObj = img; state.bgType = 'image'; state.bgImgSrc = ev.target.result;
-        saveHistory(); renderCanvas(); renderInspector();
+        saveHistory(); renderAll();
       } else {
         const maxDim = Math.min(state.width, state.height) * 0.65;
         const ratio = Math.min(maxDim / img.width, maxDim / img.height);
@@ -833,7 +1033,7 @@ function handleImageUpload(e) {
           x: state.width/2, y: state.height/2, w: Math.round(img.width * ratio), h: Math.round(img.height * ratio),
           rotation: 0, opacity: 1, glow: 0, glowColor: '#E5C158', visible: true, locked: false
         };
-        state.layers.push(l); state.selectedId = l.id; saveHistory(); setToolTab('edit'); renderCanvas();
+        state.layers.push(l); state.selectedId = l.id; saveHistory(); setToolTab('edit'); renderAll();
       }
     };
     img.src = ev.target.result;
@@ -841,157 +1041,282 @@ function handleImageUpload(e) {
   reader.readAsDataURL(file); e.target.value = '';
 }
 
-/* TABS & INSPECTOR */
+/* AI THUMBNAIL LAYER-BY-LAYER EXTRACTOR (Tesseract.js OCR + Smart BG Clean) */
+function triggerAISplit() { document.getElementById('aiFileInput').click(); }
+
+async function loadTesseract() {
+  if (window.Tesseract) return window.Tesseract;
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload = () => resolve(window.Tesseract);
+    s.onerror = () => reject(new Error('Internet chahiye AI engine load karne ke liye'));
+    document.head.appendChild(s);
+  });
+}
+
+function sampleEdgeColor(ctx2d, x, y, w, h, maxW, maxH) {
+  const sx = Math.max(0, Math.min(maxW - 1, Math.floor(x - 4)));
+  const sy = Math.max(0, Math.min(maxH - 1, Math.floor(y - 4)));
+  const d = ctx2d.getImageData(sx, sy, 1, 1).data;
+  return `rgb(${d[0]},${d[1]},${d[2]})`;
+}
+
+function sampleTextColor(ctx2d, x, y, w, h) {
+  const cx = Math.floor(x + w / 2), cy = Math.floor(y + h / 2);
+  const d = ctx2d.getImageData(cx, cy, 1, 1).data;
+  const lum = 0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2];
+  return lum > 110 ? `rgb(${d[0]},${d[1]},${d[2]})` : '#FFFFFF';
+}
+
+function handleAISplitUpload(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = async () => {
+      const modal = document.getElementById('aiModal');
+      const status = document.getElementById('aiStatus');
+      const bar = document.getElementById('aiProgressBar');
+      modal.classList.add('open');
+      status.textContent = 'Loading AI Vision & OCR Engine...';
+      bar.style.width = '18%';
+
+      // Resize canvas to thumbnail ratio
+      const targetW = 1280;
+      const targetH = Math.round(1280 * (img.height / img.width));
+      state.width = targetW; state.height = targetH;
+      canvas.width = targetW; canvas.height = targetH;
+      document.getElementById('canvasSizeLabel').textContent = `${targetW}×${targetH}`;
+
+      // Draw original onto offscreen canvas for pixel sampling & smart BG cleanup
+      const off = document.createElement('canvas');
+      off.width = targetW; off.height = targetH;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0, targetW, targetH);
+
+      try {
+        const Tesseract = await loadTesseract();
+        status.textContent = 'Scanning thumbnail text & positions...';
+        bar.style.width = '45%';
+
+        const res = await Tesseract.recognize(off, 'eng', {
+          logger: m => {
+            if (m.status === 'recognizing text') {
+              bar.style.width = `${45 + Math.round(m.progress * 45)}%`;
+            }
+          }
+        });
+
+        status.textContent = 'Splitting text & cleaning background layer...';
+        bar.style.width = '95%';
+
+        const extracted = [];
+        const lines = (res.data && res.data.lines) ? res.data.lines : [];
+
+        lines.forEach((ln, idx) => {
+          const txt = (ln.text || '').trim().replace(/\s+/g, ' ');
+          if (!txt || txt.length < 2 || ln.confidence < 35) return;
+          const b = ln.bbox;
+          const bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+          if (bh < 14 || bw < 20) return;
+
+          const fgColor = sampleTextColor(octx, b.x0, b.y0, bw, bh);
+          const bgPatch = sampleEdgeColor(octx, b.x0, b.y0, bw, bh, targetW, targetH);
+
+          // Softly clean old baked text from BG layer
+          octx.save();
+          octx.filter = 'blur(6px)';
+          octx.fillStyle = bgPatch;
+          octx.fillRect(b.x0 - 6, b.y0 - 4, bw + 12, bh + 8);
+          octx.restore();
+
+          extracted.push({
+            id: Date.now() + idx + 1,
+            type: 'text',
+            name: txt.slice(0, 16),
+            text: txt,
+            x: Math.round(b.x0 + bw / 2),
+            y: Math.round(b.y0 + bh / 2),
+            size: Math.max(24, Math.round(bh * 0.88)),
+            color: fgColor.startsWith('#') ? fgColor : '#FFFFFF',
+            metallic: false, depth3d: 3, stroke: '#000000', strokeW: 4,
+            glow: 12, glowColor: '#000000', shadowBlur: 8, shadowY: 4,
+            letterSpacing: 0, bgBox: false, bgBoxColor: '#E5C158',
+            font: 'sans-serif', rotation: 0, opacity: 1, visible: true, locked: false
+          });
+        });
+
+        const cleanedBgUrl = off.toDataURL('image/png');
+        const bgImg = new Image();
+        bgImg.onload = () => {
+          bgImgObj = bgImg;
+          state.bgType = 'image';
+          state.bgImgSrc = cleanedBgUrl;
+          state.layers = extracted;
+          state.selectedId = extracted.length ? extracted[0].id : null;
+          modal.classList.remove('open');
+          saveHistory();
+          setToolTab('edit');
+          renderAll();
+          toast(extracted.length ? `AI Split Done: ${extracted.length} editable text layers!` : 'Background loaded! (No clear English text found)');
+        };
+        bgImg.src = cleanedBgUrl;
+
+      } catch (err) {
+        // Offline / fallback: still loads thumbnail as background layer
+        bgImgObj = img;
+        state.bgType = 'image';
+        state.bgImgSrc = ev.target.result;
+        state.layers = [];
+        state.selectedId = null;
+        modal.classList.remove('open');
+        saveHistory();
+        renderAll();
+        toast('Thumbnail BG load ho gaya. AI OCR ke liye internet ON rakhein.');
+      }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+/* DRAWER & TABS */
 function setToolTab(tab) {
   currentToolTab = tab;
   document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
   const el = document.getElementById('tab-' + tab);
   if (el) el.classList.add('active');
-  renderInspector();
+  renderDrawer();
 }
-function setEditSub(sub) { currentEditSub = sub; renderInspector(); }
+function setEditSub(sub) { currentEditSub = sub; renderDrawer(); }
+function setFxSub(sub) { currentFxSub = sub; renderDrawer(); }
 
-function updateSel(key, val, valSpanId) {
+function updateSel(key, val) {
   const sel = getSelected(); if (!sel) return;
   sel[key] = val;
-  if (valSpanId) { const sp = document.getElementById(valSpanId); if (sp) sp.textContent = val; }
   renderCanvas();
 }
 
-function renderInspector() {
-  const subBar = document.getElementById('subTabs');
-  const panel = document.getElementById('inspectorPanel');
+function applyTextStyle(styleId) {
+  const sel = getSelected(); if (!sel || sel.type !== 'text') return;
+  const st = TEXT_STYLES.find(x => x.id === styleId); if (!st) return;
+  Object.assign(sel, st.apply);
+  sel._styleId = styleId;
+  saveHistory(); renderCanvas(); renderDrawer();
+}
+
+function renderDrawer() {
+  const tabsEl = document.getElementById('drawerTabs');
+  const bodyEl = document.getElementById('drawerBody');
   const sel = getSelected();
 
+  /* EFFECTS TAB (CAPCUT VISUAL PREVIEW GRID) */
+  if (currentToolTab === 'fx') {
+    tabsEl.innerHTML = `
+      <button class="d-tab ${currentFxSub==='glows'?'active':''}" onclick="setFxSub('glows')">Glow & Noor FX</button>
+      <button class="d-tab ${currentFxSub==='filters'?'active':''}" onclick="setFxSub('filters')">Color Filters</button>
+    `;
+    if (currentFxSub === 'glows') {
+      bodyEl.innerHTML = `
+        <div class="visual-grid">
+          ${GLOW_FX_CARDS.map(g => `
+            <div class="v-card" onclick="addGlowLayer('${g.color}','${g.name}')">
+              <div class="v-thumb" style="background:${g.bg}"></div>
+              <div class="v-label">${g.name}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      bodyEl.innerHTML = `
+        <div class="visual-grid">
+          ${COLOR_FILTERS.map(f => `
+            <div class="v-card ${state.filter===f.id?'active':''}" onclick="state.filter='${f.id}';saveHistory();renderCanvas();renderDrawer();">
+              <div class="v-thumb" style="${f.css}">${f.id==='none'?'⊘':''}</div>
+              <div class="v-label">${f.name}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    return;
+  }
+
+  /* SHAPES TAB (VISUAL SHAPE GRID) */
+  if (currentToolTab === 'shapes') {
+    tabsEl.innerHTML = `<button class="d-tab active">Frames & Shapes</button>`;
+    const shapes = [
+      { id: 'ring', name: 'Gold Ring', svg: '<circle cx="12" cy="12" r="8" stroke="#E5C158" stroke-width="2.2" fill="none"/>' },
+      { id: 'double-ring', name: 'Royal Ring', svg: '<circle cx="12" cy="12" r="8.5" stroke="#E5C158" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="5.5" stroke="#E5C158" stroke-width="1.2" fill="none"/>' },
+      { id: 'box', name: 'Badge Box', svg: '<rect x="3" y="7" width="18" height="10" rx="3" fill="#E5C158"/>' },
+      { id: 'frame', name: 'Border Frame', svg: '<rect x="3" y="4" width="18" height="16" rx="2" stroke="#E5C158" stroke-width="2" fill="none"/>' },
+      { id: 'line', name: 'Divider Bar', svg: '<rect x="2" y="10.5" width="20" height="3" rx="1.5" fill="#E5C158"/>' }
+    ];
+    bodyEl.innerHTML = `
+      <div class="visual-grid cols-3">
+        ${shapes.map(s => `
+          <div class="v-card" onclick="addShape('${s.id}','${s.name}')">
+            <div class="v-thumb" style="background:#14141B"><svg width="32" height="32" viewBox="0 0 24 24">${s.svg}</svg></div>
+            <div class="v-label">${s.name}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  /* CANVAS BG TAB */
   if (currentToolTab === 'bg') {
-    subBar.innerHTML = `<div class="sub-tab active">Canvas Background</div>`;
-    panel.innerHTML = `
-      <div class="ctrl-row">
-        <span class="ctrl-label">Colors</span>
+    tabsEl.innerHTML = `<button class="d-tab active">Background & Vignette</button>`;
+    bodyEl.innerHTML = `
+      <div class="am-row">
+        <span class="am-label">Colors</span>
         <input type="color" value="${state.bgColor1}" oninput="state.bgType='gradient';state.bgColor1=this.value;renderCanvas()">
         <input type="color" value="${state.bgColor2}" oninput="state.bgType='gradient';state.bgColor2=this.value;renderCanvas()">
         <button class="pill-btn" onclick="triggerImageUpload('bg')">+ BG Photo</button>
       </div>
-      <div class="swatch-row" style="margin-bottom:10px;">
-        ${BG_PRESETS.map(p => `<div class="swatch" style="background:linear-gradient(135deg,${p[0]},${p[1]})" onclick="state.bgType='gradient';state.bgColor1='${p[0]}';state.bgColor2='${p[1]}';renderCanvas()"></div>`).join('')}
+      <div class="swatch-row" style="margin-bottom:12px;">
+        ${BG_PRESETS.map(p => `<div class="swatch" style="background:linear-gradient(135deg,${p[0]},${p[1]})" onclick="state.bgType='gradient';state.bgColor1='${p[0]}';state.bgColor2='${p[1]}';renderCanvas();renderTrackStack();"></div>`).join('')}
       </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Vignette</span>
-        <input type="range" min="0" max="0.85" step="0.05" value="${state.vignette}" oninput="state.vignette=parseFloat(this.value);renderCanvas()">
-      </div>
+      ${amSliderHTML('vig', 'Vignette', 0, 85, 5, Math.round(state.vignette*100), '%', 'state.vignette=parseFloat(this.value)/100;renderCanvas()', 40)}
     `;
     return;
   }
 
-  if (currentToolTab === 'elements') {
-    subBar.innerHTML = `<div class="sub-tab active">Add Glow & Shapes</div>`;
-    panel.innerHTML = `
-      <div class="ctrl-row" style="flex-wrap:wrap;">
-        <button class="pill-btn pill-gold" onclick="addGlowLayer('#E5C158')">+ Gold Glow</button>
-        <button class="pill-btn" onclick="addGlowLayer('#FFFFFF')">+ White Noor</button>
-        <button class="pill-btn" onclick="addGlowLayer('#00F0FF')">+ Cyan Glow</button>
-        <button class="pill-btn" onclick="addShape('ring')">+ Ring</button>
-        <button class="pill-btn" onclick="addShape('box')">+ Badge Box</button>
-        <button class="pill-btn" onclick="addShape('line')">+ Divider Line</button>
-      </div>
-    `;
-    return;
-  }
-
-  if (currentToolTab === 'layers') {
-    subBar.innerHTML = `<div class="sub-tab active">Layers (${state.layers.length})</div>`;
-    panel.innerHTML = state.layers.slice().reverse().map(l => `
-      <div class="layer-row ${l.id===state.selectedId?'selected':''}" onclick="state.selectedId=${l.id};renderCanvas();renderInspector()">
-        <span class="layer-title">${l.name || l.text || 'Layer'}</span>
-        <button class="pill-btn" onclick="event.stopPropagation();toggleVis(${l.id})">${l.visible?'Hide':'Show'}</button>
-        <button class="pill-btn" onclick="event.stopPropagation();dupLayer(${l.id})">Copy</button>
-        <button class="pill-btn" style="color:#FCA5A5;" onclick="event.stopPropagation();delLayer(${l.id})">Del</button>
-      </div>
-    `).join('');
-    return;
-  }
-
+  /* EDIT TAB */
   if (!sel) {
-    subBar.innerHTML = `<div class="sub-tab active">Tap any item on canvas</div>`;
-    panel.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px;font-size:12px;">Canvas par kisi bhi Text/Photo par tap karein ya neeche se +Text / +Photo add karein.</div>`;
+    tabsEl.innerHTML = `<button class="d-tab active">Inspector</button>`;
+    bodyEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:34px 12px;font-size:12px;">Kisi layer par tap karein (canvas ya upar track bar mein) ya neeche se +Text / +Photo / AI Split chunein.</div>`;
     return;
   }
 
   if (sel.type === 'text') {
     const subs = [
-      ['basic', 'Text & Size'], ['color3d', 'Color & 3D'], ['glow', 'Glow FX'], ['stroke', 'Stroke & Shadow'], ['font', 'Font & Space']
+      ['styles', 'Style (Aa)'], ['text', 'Text & Font'], ['color3d', 'Color & 3D'], ['glow', 'Glow FX'], ['stroke', 'Stroke & Shadow'], ['adjust', 'Adjust']
     ];
-    subBar.innerHTML = subs.map(s => `<div class="sub-tab ${currentEditSub===s[0]?'active':''}" onclick="setEditSub('${s[0]}')">${s[1]}</div>`).join('');
+    tabsEl.innerHTML = subs.map(s => `<button class="d-tab ${currentEditSub===s[0]?'active':''}" onclick="setEditSub('${s[0]}')">${s[1]}</button>`).join('');
 
-    if (currentEditSub === 'basic') {
-      panel.innerHTML = `
-        <div class="ctrl-row">
-          <input class="ctrl-input" type="text" value="${sel.text}" oninput="updateSel('text',this.value);sel.name=this.value.slice(0,16)">
-          <button class="pill-btn" onclick="dupLayer(${sel.id})">Duplicate</button>
-        </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">Size</span>
-          <input type="range" min="20" max="320" value="${sel.size}" oninput="updateSel('size',parseInt(this.value),'v-size')">
-          <span class="ctrl-val" id="v-size">${sel.size}</span>
-        </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">Rotate</span>
-          <input type="range" min="-180" max="180" value="${sel.rotation||0}" oninput="updateSel('rotation',parseInt(this.value),'v-rot')">
-          <span class="ctrl-val" id="v-rot">${sel.rotation||0}°</span>
+    if (currentEditSub === 'styles') {
+      bodyEl.innerHTML = `
+        <div class="visual-grid">
+          ${TEXT_STYLES.map(st => `
+            <div class="v-card ${sel._styleId===st.id?'active':''}" onclick="applyTextStyle('${st.id}')">
+              <div class="v-thumb" style="background:#0E0E14;"><span style="${st.css}">${st.id==='none'?'⊘':'Aa'}</span></div>
+              <div class="v-label">${st.name}</div>
+            </div>
+          `).join('')}
         </div>
       `;
-    } else if (currentEditSub === 'color3d') {
-      panel.innerHTML = `
-        <div class="ctrl-row">
-          <span class="ctrl-label">Color</span>
-          <input type="color" value="${sel.color}" oninput="updateSel('metallic',false);updateSel('color',this.value)">
-          <button class="pill-btn ${sel.metallic?'pill-gold':''}" onclick="updateSel('metallic',!getSelected().metallic);renderInspector()">Gold Metallic</button>
-          <button class="pill-btn ${(sel.depth3d||0)>0?'pill-active':''}" onclick="updateSel('depth3d',(getSelected().depth3d||0)>0?0:6);renderInspector()">3D ${(sel.depth3d||0)>0?'ON':'OFF'}</button>
+    } else if (currentEditSub === 'text') {
+      bodyEl.innerHTML = `
+        <div class="am-row">
+          <input class="ctrl-input" type="text" value="${sel.text}" oninput="updateSel('text',this.value);getSelected().name=this.value.slice(0,16);renderTrackStack();">
         </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">3D Depth</span>
-          <input type="range" min="0" max="18" value="${sel.depth3d||0}" oninput="updateSel('depth3d',parseInt(this.value),'v-3d')">
-          <span class="ctrl-val" id="v-3d">${sel.depth3d||0}</span>
-        </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">Opacity</span>
-          <input type="range" min="0.1" max="1" step="0.05" value="${sel.opacity??1}" oninput="updateSel('opacity',parseFloat(this.value))">
-        </div>
-      `;
-    } else if (currentEditSub === 'glow') {
-      panel.innerHTML = `
-        <div class="ctrl-row">
-          <span class="ctrl-label">Glow Color</span>
-          <input type="color" value="${sel.glowColor||'#E5C158'}" oninput="updateSel('glowColor',this.value)">
-          <div class="swatch-row">
-            ${GLOW_PRESETS.map(g => `<div class="swatch" style="background:${g.color};box-shadow:0 0 8px ${g.color}" onclick="updateSel('glowColor','${g.color}');if((getSelected().glow||0)<10)updateSel('glow',24);renderInspector()"></div>`).join('')}
-          </div>
-        </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">Intensity</span>
-          <input type="range" min="0" max="65" value="${sel.glow||0}" oninput="updateSel('glow',parseInt(this.value),'v-glow')">
-          <span class="ctrl-val" id="v-glow">${sel.glow||0}</span>
-        </div>
-      `;
-    } else if (currentEditSub === 'stroke') {
-      panel.innerHTML = `
-        <div class="ctrl-row">
-          <span class="ctrl-label">Stroke</span>
-          <input type="color" value="${sel.stroke||'#000000'}" oninput="updateSel('stroke',this.value)">
-          <input type="range" min="0" max="20" value="${sel.strokeW||0}" oninput="updateSel('strokeW',parseInt(this.value),'v-str')">
-          <span class="ctrl-val" id="v-str">${sel.strokeW||0}</span>
-        </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">Shadow</span>
-          <input type="range" min="0" max="35" value="${sel.shadowBlur||0}" oninput="updateSel('shadowBlur',parseInt(this.value),'v-sh')">
-          <span class="ctrl-val" id="v-sh">${sel.shadowBlur||0}</span>
-        </div>
-      `;
-    } else {
-      panel.innerHTML = `
-        <div class="ctrl-row">
-          <span class="ctrl-label">Font</span>
-          <select class="ctrl-input" onchange="updateSel('font',this.value)">
+        <div class="am-row">
+          <span class="am-label">Font</span>
+          <select class="ctrl-input" onchange="updateSel('font',this.value);saveHistory();">
             <option value="Georgia" ${sel.font==='Georgia'?'selected':''}>Royal Serif (Georgia)</option>
             <option value="sans-serif" ${sel.font==='sans-serif'?'selected':''}>Modern Bold (Sans)</option>
             <option value="Impact" ${sel.font==='Impact'?'selected':''}>Poster Heavy (Impact)</option>
@@ -999,63 +1324,88 @@ function renderInspector() {
             <option value="monospace" ${sel.font==='monospace'?'selected':''}>Tech Mono</option>
           </select>
         </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">Spacing</span>
-          <input type="range" min="-4" max="25" value="${sel.letterSpacing||0}" oninput="updateSel('letterSpacing',parseInt(this.value),'v-sp')">
-          <span class="ctrl-val" id="v-sp">${sel.letterSpacing||0}</span>
+        ${amSliderHTML('size', 'Font Size', 20, 320, 1, sel.size, 'px', 'updateSel("size",parseInt(this.value))', 78)}
+      `;
+    } else if (currentEditSub === 'color3d') {
+      bodyEl.innerHTML = `
+        <div class="am-row">
+          <span class="am-label">Text Color</span>
+          <input type="color" value="${sel.color}" oninput="updateSel('metallic',false);updateSel('color',this.value)">
+          <button class="pill-btn ${sel.metallic?'pill-gold':''}" onclick="updateSel('metallic',!getSelected().metallic);renderDrawer();">Gold Metallic</button>
+          <button class="pill-btn ${sel.bgBox?'pill-gold':''}" onclick="updateSel('bgBox',!getSelected().bgBox);renderDrawer();">BG Tag</button>
         </div>
+        ${amSliderHTML('d3d', '3D Depth', 0, 20, 1, sel.depth3d||0, 'px', 'updateSel("depth3d",parseInt(this.value))', 0)}
+        ${amSliderHTML('opac', 'Opacity', 10, 100, 1, Math.round((sel.opacity??1)*100), '%', 'updateSel("opacity",parseInt(this.value)/100)', 100)}
+      `;
+    } else if (currentEditSub === 'glow') {
+      bodyEl.innerHTML = `
+        <div class="am-row">
+          <span class="am-label">Glow Color</span>
+          <input type="color" value="${sel.glowColor||'#E5C158'}" oninput="updateSel('glowColor',this.value)">
+          <div class="swatch-row">
+            ${GLOW_FX_CARDS.map(g => `<div class="swatch" style="background:${g.color};box-shadow:0 0 8px ${g.color}" onclick="updateSel('glowColor','${g.color}');if((getSelected().glow||0)<10)updateSel('glow',26);renderDrawer();"></div>`).join('')}
+          </div>
+        </div>
+        ${amSliderHTML('glow', 'Intensity', 0, 70, 1, sel.glow||0, 'px', 'updateSel("glow",parseInt(this.value))', 20)}
+      `;
+    } else if (currentEditSub === 'stroke') {
+      bodyEl.innerHTML = `
+        <div class="am-row">
+          <span class="am-label">Stroke Col</span>
+          <input type="color" value="${sel.stroke||'#000000'}" oninput="updateSel('stroke',this.value)">
+          <span class="am-label" style="width:auto;margin-left:8px;">Tag Col</span>
+          <input type="color" value="${sel.bgBoxColor||'#E5C158'}" oninput="updateSel('bgBox',true);updateSel('bgBoxColor',this.value)">
+        </div>
+        ${amSliderHTML('strw', 'Stroke W', 0, 22, 1, sel.strokeW||0, 'px', 'updateSel("strokeW",parseInt(this.value))', 4)}
+        ${amSliderHTML('shb', 'Shadow', 0, 40, 1, sel.shadowBlur||0, 'px', 'updateSel("shadowBlur",parseInt(this.value))', 10)}
+      `;
+    } else {
+      bodyEl.innerHTML = `
+        ${amSliderHTML('rot', 'Rotate', -180, 180, 1, sel.rotation||0, '°', 'updateSel("rotation",parseInt(this.value))', 0)}
+        ${amSliderHTML('lsp', 'Spacing', -4, 30, 1, sel.letterSpacing||0, 'px', 'updateSel("letterSpacing",parseInt(this.value))', 0)}
       `;
     }
   } else if (sel.type === 'image') {
-    subBar.innerHTML = `<div class="sub-tab active">Photo / PNG Controls</div>`;
-    panel.innerHTML = `
-      <div class="ctrl-row">
-        <span class="ctrl-label">Size</span>
-        <input type="range" min="80" max="${state.width}" value="${sel.w}" oninput="const r=getSelected().h/getSelected().w;updateSel('w',parseInt(this.value));updateSel('h',Math.round(parseInt(this.value)*r))">
-      </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Glow</span>
-        <input type="color" value="${sel.glowColor||'#E5C158'}" oninput="updateSel('glowColor',this.value)">
-        <input type="range" min="0" max="50" value="${sel.glow||0}" oninput="updateSel('glow',parseInt(this.value))">
-      </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Opacity</span>
-        <input type="range" min="0.1" max="1" step="0.05" value="${sel.opacity??1}" oninput="updateSel('opacity',parseFloat(this.value))">
-      </div>
+    tabsEl.innerHTML = `<button class="d-tab active">Photo / PNG Controls</button>`;
+    bodyEl.innerHTML = `
+      ${amSliderHTML('imgw', 'Scale', 80, state.width, 2, sel.w, 'px', 'const r=getSelected().h/getSelected().w;updateSel("w",parseInt(this.value));updateSel("h",Math.round(parseInt(this.value)*r))', 400)}
+      ${amSliderHTML('imgrot', 'Rotate', -180, 180, 1, sel.rotation||0, '°', 'updateSel("rotation",parseInt(this.value))', 0)}
+      ${amSliderHTML('imgglow', 'Glow', 0, 55, 1, sel.glow||0, 'px', 'updateSel("glow",parseInt(this.value))', 0)}
+      ${amSliderHTML('imgop', 'Opacity', 10, 100, 1, Math.round((sel.opacity??1)*100), '%', 'updateSel("opacity",parseInt(this.value)/100)', 100)}
     `;
   } else {
-    subBar.innerHTML = `<div class="sub-tab active">Glow / Shape Controls</div>`;
-    panel.innerHTML = `
-      <div class="ctrl-row">
-        <span class="ctrl-label">Color</span>
+    tabsEl.innerHTML = `<button class="d-tab active">${sel.type==='glow'?'Glow FX':'Shape'} Precision</button>`;
+    bodyEl.innerHTML = `
+      <div class="am-row">
+        <span class="am-label">Color</span>
         <input type="color" value="${sel.color||'#E5C158'}" oninput="updateSel('color',this.value)">
         <div class="swatch-row">
-          ${GLOW_PRESETS.map(g => `<div class="swatch" style="background:${g.color}" onclick="updateSel('color','${g.color}')"></div>`).join('')}
+          ${GLOW_FX_CARDS.map(g => `<div class="swatch" style="background:${g.color}" onclick="updateSel('color','${g.color}')"></div>`).join('')}
         </div>
       </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Opacity</span>
-        <input type="range" min="0.1" max="1" step="0.05" value="${sel.opacity??1}" oninput="updateSel('opacity',parseFloat(this.value))">
-      </div>
+      ${sel.type==='glow'
+        ? amSliderHTML('gsize', 'Radius', 60, 750, 5, sel.size||350, 'px', 'updateSel("size",parseInt(this.value))', 350)
+        : amSliderHTML('shw', 'Size', 60, state.width, 4, sel.w||320, 'px', 'const r=getSelected().h/getSelected().w;updateSel("w",parseInt(this.value));updateSel("h",Math.round(parseInt(this.value)*r))', 320)}
+      ${amSliderHTML('gop', 'Opacity', 10, 100, 1, Math.round((sel.opacity??1)*100), '%', 'updateSel("opacity",parseInt(this.value)/100)', 50)}
     `;
   }
 }
 
-function toggleVis(id) { const l = state.layers.find(x=>x.id===id); if(l){l.visible=!l.visible; renderCanvas(); renderInspector();} }
+function toggleVis(id) { const l = state.layers.find(x=>x.id===id); if(l){l.visible=!l.visible; renderAll();} }
 function dupLayer(id) {
   const l = state.layers.find(x=>x.id===id); if (!l) return;
   const copy = { ...l, id: Date.now(), x: l.x + 28, y: l.y + 28 };
-  state.layers.push(copy); state.selectedId = copy.id; saveHistory(); renderCanvas(); renderInspector();
+  state.layers.push(copy); state.selectedId = copy.id; saveHistory(); renderAll();
 }
 function delLayer(id) {
   state.layers = state.layers.filter(x=>x.id!==id);
   state.selectedId = state.layers[state.layers.length-1]?.id || null;
-  saveHistory(); renderCanvas(); renderInspector();
+  saveHistory(); renderAll();
 }
 
+/* EXPORT 2K */
 function openExportModal() { document.getElementById('exportModal').classList.add('open'); }
 function closeExportModal() { document.getElementById('exportModal').classList.remove('open'); }
-
 function exportDesign(shareAfter) {
   const fmt = document.getElementById('expFormat').value;
   const scale = parseInt(document.getElementById('expScale').value) || 1;
@@ -1065,7 +1415,7 @@ function exportDesign(shareAfter) {
 
   const isJpg = fmt === 'jpg';
   const dataUrl = expCanvas.toDataURL(isJpg ? 'image/jpeg' : 'image/png', 0.96);
-  const fileName = `QadriStudio_${Date.now()}.${isJpg ? 'jpg' : 'png'}`;
+  const fileName = `QadriStudio_v2_${Date.now()}.${isJpg ? 'jpg' : 'png'}`;
   closeExportModal();
 
   if (window.AndroidStudio && window.AndroidStudio.saveImageToGallery) {
