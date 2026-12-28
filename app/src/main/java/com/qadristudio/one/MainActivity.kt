@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#0B0B0E"))
+            setBackgroundColor(Color.parseColor("#08080B"))
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
             overScrollMode = View.OVER_SCROLL_NEVER
 
@@ -89,9 +89,7 @@ class MainActivity : AppCompatActivity() {
                 override fun shouldOverrideUrlLoading(
                     view: WebView?,
                     request: WebResourceRequest?
-                ): Boolean {
-                    return false
-                }
+                ): Boolean = false
             }
 
             webChromeClient = object : WebChromeClient() {
@@ -123,28 +121,34 @@ class MainActivity : AppCompatActivity() {
         setContentView(webView)
         webView.loadUrl("file:///android_asset/index.html")
 
+        // Smart Back Navigation: Preview/Modal -> Editor -> Home -> Exit
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                val now = System.currentTimeMillis()
-                if (now - lastBackPressedTime < 2000) {
-                    finish()
-                } else {
-                    lastBackPressedTime = now
-                    Toast.makeText(
-                        this@MainActivity,
-                        "App band karne ke liye dobara Back dabayein",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                webView.evaluateJavascript(
+                    "(function(){ return window.handleAndroidBack ? window.handleAndroidBack() : false; })();"
+                ) { result ->
+                    if (result != "true") {
+                        val now = System.currentTimeMillis()
+                        if (now - lastBackPressedTime < 2000) {
+                            finish()
+                        } else {
+                            lastBackPressedTime = now
+                            Toast.makeText(
+                                this@MainActivity,
+                                "App band karne ke liye dobara Back dabayein",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
                 }
             }
         })
     }
 
     private fun setupProSystemBars() {
-        // CapCut / VN style: Clean normal screen, status & nav bar visible in matte dark
         WindowCompat.setDecorFitsSystemWindows(window, true)
-        window.statusBarColor = Color.parseColor("#0B0B0E")
-        window.navigationBarColor = Color.parseColor("#0B0B0E")
+        window.statusBarColor = Color.parseColor("#08080B")
+        window.navigationBarColor = Color.parseColor("#08080B")
         val controller = WindowInsetsControllerCompat(window, window.decorView)
         controller.isAppearanceLightStatusBars = false
         controller.isAppearanceLightNavigationBars = false
@@ -190,9 +194,7 @@ class MainActivity : AppCompatActivity() {
                     val resolver = contentResolver
                     val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
                     if (uri != null) {
-                        resolver.openOutputStream(uri)?.use { out ->
-                            out.write(bytes)
-                        }
+                        resolver.openOutputStream(uri)?.use { out -> out.write(bytes) }
                         values.clear()
                         values.put(MediaStore.Images.Media.IS_PENDING, 0)
                         resolver.update(uri, values, null, null)
@@ -200,9 +202,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 } else {
                     @Suppress("DEPRECATION")
-                    val picturesDir = Environment.getExternalStoragePublicDirectory(
-                        Environment.DIRECTORY_PICTURES
-                    )
+                    val picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
                     val appDir = File(picturesDir, "Qadri Studio One")
                     if (!appDir.exists()) appDir.mkdirs()
                     val outFile = File(appDir, safeName)
@@ -228,11 +228,7 @@ class MainActivity : AppCompatActivity() {
                 true
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(
-                        this@MainActivity,
-                        "Save error: ${e.localizedMessage}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    Toast.makeText(this@MainActivity, "Save error: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
                 }
                 false
             }
